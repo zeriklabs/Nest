@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="splash_background">#FFFFFF</color>
+    <color name="shortcut_icon_color">#000000</color>
+    <color name="urgent_reminder_background">#FFCDD2</color>
+
+    <color name="calendar_day_text_color">#000000</color>
+
+    <color name="note_default">#FFFFFF</color>
+    <color name="note_color_1">#FFCDD2</color>
+    <color name="note_color_2">#FFF9C4</color>
+    <color name="note_color_3">#C8E6C9</color>
+    <color name="note_color_4">#BBDEFB</color>
+
+    <!-- Dedicated Event Color (Fallback for static theme) -->
+    <color name="event_color_light">#00695C</color> <!-- Emerald -->
+
+    <!-- Material 3 Light Theme Colors (Redefining Tertiary as Emerald) -->
+    <color name="md_theme_light_primary">#4355B9</color>
+    <color name="md_theme_light_onPrimary">#ffffff</color>
+    <color name="md_theme_light_primaryContainer">#dee0ff</color>
+    <color name="md_theme_light_onPrimaryContainer">#00105c</color>
+    <color name="md_theme_light_secondary">#5b5d72</color>
+    <color name="md_theme_light_onSecondary">#ffffff</color>
+    <color name="md_theme_light_secondaryContainer">#e0e1f9</color>
+    <color name="md_theme_light_onSecondaryContainer">#181a2c</color>
+    <color name="md_theme_light_tertiary">#00695C</color>
+    <color name="md_theme_light_onTertiary">#ffffff</color>
+    <color name="md_theme_light_tertiaryContainer">#a7f2e5</color>
+    <color name="md_theme_light_onTertiaryContainer">#00201a</color>
+    <color name="md_theme_light_error">#ba1a1a</color>
+    <color name="md_theme_light_errorContainer">#ffdad6</color>
+    <color name="md_theme_light_onError">#ffffff</color>
+    <color name="md_theme_light_onErrorContainer">#410002</color>
+    <color name="md_theme_light_background">#F5F5F5</color>
+    <color name="md_theme_light_onBackground">#1b1b1f</color>
+    <color name="md_theme_light_surface">#F5F5F5</color>
+    <color name="md_theme_light_onSurface">#1b1b1f</color>
+    <color name="md_theme_light_surfaceVariant">#E0E0E0</color>
+    <color name="md_theme_light_onSurfaceVariant">#45464f</color>
+    <color name="md_theme_light_outline">#757680</color>
+
+    <color name="md_theme_light_surfaceContainerLowest">#ffffff</color>
+    <color name="md_theme_light_surfaceContainerLow">#FAFAFA</color>
+    <color name="md_theme_light_surfaceContainer">#F5F5F5</color>
+    <color name="md_theme_light_surfaceContainerHigh">#EEEEEE</color>
+    <color name="md_theme_light_surfaceContainerHighest">#E0E0E0</color>
+
+    <!-- Material 3 Dark Theme Colors (OLED Black) -->
+    <color name="md_theme_dark_primary">#bac3ff</color>
+    <color name="md_theme_dark_onPrimary">#08218a</color>
+    <color name="md_theme_dark_primaryContainer">#293ca0</color>
+    <color name="md_theme_dark_onPrimaryContainer">#dee0ff</color>
+    <color name="md_theme_dark_secondary">#c3c5dd</color>
+    <color name="md_theme_dark_onSecondary">#2d2f42</color>
+    <color name="md_theme_dark_secondaryContainer">#434659</color>
+    <color name="md_theme_dark_onSecondaryContainer">#e0e1f9</color>
+    <color name="md_theme_dark_tertiary">#e6bad7</color>
+    <color name="md_theme_dark_onTertiary">#45263d</color>
+    <color name="md_theme_dark_tertiaryContainer">#5d3c55</color>
+    <color name="md_theme_dark_onTertiaryContainer">#ffd7f1</color>
+    <color name="md_theme_dark_error">#ffb4ab</color>
+    <color name="md_theme_dark_errorContainer">#93000a</color>
+    <color name="md_theme_dark_onError">#690005</color>
+    <color name="md_theme_dark_onErrorContainer">#ffdad6</color>
+    <color name="md_theme_dark_background">#121212</color>
+    <color name="md_theme_dark_onBackground">#ffffff</color>
+    <color name="md_theme_dark_surface">#121212</color>
+    <color name="md_theme_dark_onSurface">#ffffff</color>
+    <color name="md_theme_dark_surfaceVariant">#1A1A1A</color>
+    <color name="md_theme_dark_onSurfaceVariant">#c6c5d0</color>
+    <color name="md_theme_dark_outline">#90909a</color>
+    <color name="md_theme_dark_outlineVariant">#44474e</color>
+
+    <color name="md_theme_dark_surfaceContainerLowest">#2C2C2C</color>
+    <color name="md_theme_dark_surfaceContainerLow">#333333</color>
+    <color name="md_theme_dark_surfaceContainer">#121212</color>
+    <color name="md_theme_dark_surfaceContainerHigh">#1A1A1A</color>
+    <color name="md_theme_dark_surfaceContainerHighest">#4D4D4D</color>
+</resources>

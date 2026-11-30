@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add_reminder"
+        android:enabled="true"
+        android:icon="@drawable/ic_calendar_add"
+        android:shortcutShortLabel="@string/shortcut_add_reminder_label">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.pixelfox.agenda"
+            android:targetClass="com.pixelfox.agenda.MainMenu">
+            <extra android:name="shortcut_action" android:value="add_reminder" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="add_note"
+        android:enabled="true"
+        android:icon="@drawable/ic_notes"
+        android:shortcutShortLabel="@string/shortcut_add_note_label">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.pixelfox.agenda"
+            android:targetClass="com.pixelfox.agenda.MainMenu">
+            <extra android:name="shortcut_action" android:value="add_note" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="discard_next"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_discard_next"
+        android:shortcutShortLabel="@string/shortcut_discard_next_label">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.pixelfox.agenda"
+            android:targetClass="com.pixelfox.agenda.MainMenu">
+            <extra android:name="shortcut_action" android:value="discard_next" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="discard_tomorrow"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_discard_tomorrow"
+        android:shortcutShortLabel="@string/shortcut_discard_tomorrow_label">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.pixelfox.agenda"
+            android:targetClass="com.pixelfox.agenda.MainMenu">
+            <extra android:name="shortcut_action" android:value="discard_tomorrow" />
+        </intent>
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_main_background"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="12dp"
+    android:gravity="center_vertical">
+
+    <!-- Sección 1: Clase Actual / Tiempo Libre -->
+    <LinearLayout
+        android:id="@+id/widget_current_section"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <!-- Etiqueta superior y tiempo/estado -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/widget_current_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/current_class_label"
+                android:textColor="@color/widget_primary"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                tools:text="CURRENT CLASS" />
+
+            <TextView
+                android:id="@+id/widget_current_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/enjoy_day"
+                android:textColor="@color/widget_on_background_variant"
+                android:textSize="12sp"
+                android:gravity="end"
+                tools:text="08:00 - 10:00" />
+        </LinearLayout>
+
+        <!-- Nombre de la Clase Actual / Tiempo libre -->
+        <TextView
+            android:id="@+id/widget_current_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="@string/free_time"
+            android:textColor="@color/widget_on_background"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"
+            tools:text="Free time" />
+
+        <!-- Detalles de Ubicación/Profesor (Sección 1) -->
+        <TextView
+            android:id="@+id/widget_current_details"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/preview_sample_location_1"
+            android:textColor="@color/widget_on_background_variant"
+            android:textSize="11sp"
+            android:visibility="gone"
+            tools:text="Aula 204 • Edificio A" />
+    </LinearLayout>
+
+    <!-- Divisor central -->
+    <ImageView
+        android:id="@+id/widget_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="8dp"
+        android:contentDescription="@string/app_name"
+        android:src="@android:color/transparent"
+        android:background="@color/widget_divider" />
+
+    <!-- Sección 2: Próxima Clase -->
+    <LinearLayout
+        android:id="@+id/widget_next_section"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <!-- Etiqueta Siguiente y Hora -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/widget_next_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/next_class_label"
+                android:textColor="@color/widget_primary"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                tools:text="NEXT" />
+
+            <TextView
+                android:id="@+id/widget_next_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/preview_sample_time_2"
+                android:textColor="@color/widget_on_background_variant"
+                android:textSize="12sp"
+                android:gravity="end"
+                tools:text="Tomorrow at 07:00" />
+        </LinearLayout>
+
+        <!-- Nombre de la Siguiente Clase -->
+        <TextView
+            android:id="@+id/widget_next_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="@string/preview_sample_subject_2"
+            android:textColor="@color/widget_on_background"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"
+            tools:text="Litertatura" />
+
+        <!-- Detalles de Ubicación/Profesor (Sección 2) -->
+        <TextView
+            android:id="@+id/widget_next_details"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/preview_sample_location_2"
+            android:textColor="@color/widget_on_background_variant"
+            android:textSize="11sp"
+            android:visibility="gone"
+            tools:text="Aula 102 • Edificio B" />
+    </LinearLayout>
+
+</LinearLayout>

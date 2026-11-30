@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    app:cardCornerRadius="28dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="?attr/colorOutlineVariant">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="48dp"
+        android:paddingVertical="32dp"
+        android:gravity="center"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="bottom"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <TextView
+                android:id="@+id/tv_restore_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/starting_nest"
+                android:textAppearance="?attr/textAppearanceTitleLarge"
+                android:textStyle="bold"
+                android:textColor="?attr/colorPrimary"
+                android:includeFontPadding="false"
+                tools:text="Iniciando Nest" />
+
+            <LinearLayout
+                android:id="@+id/layout_jumping_dots"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:layout_marginBottom="4.5dp"
+                android:paddingTop="10dp"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <View
+                    android:id="@+id/dot1"
+                    android:layout_width="3.5dp"
+                    android:layout_height="3.5dp"
+                    android:layout_marginHorizontal="1.5dp"
+                    android:background="@drawable/circle_shape"
+                    android:backgroundTint="?attr/colorPrimary" />
+
+                <View
+                    android:id="@+id/dot2"
+                    android:layout_width="3.5dp"
+                    android:layout_height="3.5dp"
+                    android:layout_marginHorizontal="1.5dp"
+                    android:background="@drawable/circle_shape"
+                    android:backgroundTint="?attr/colorPrimary" />
+
+                <View
+                    android:id="@+id/dot3"
+                    android:layout_width="3.5dp"
+                    android:layout_height="3.5dp"
+                    android:layout_marginHorizontal="1.5dp"
+                    android:background="@drawable/circle_shape"
+                    android:backgroundTint="?attr/colorPrimary" />
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_restore_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/status_preparing_app"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:alpha="0.6"
+            tools:text="Preparando tus datos..." />
+
+        <!-- Barra de progreso muy sutil abajo -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/restore_progress_bar"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:indeterminate="false"
+            app:trackThickness="3dp"
+            app:trackCornerRadius="2dp"
+            app:indicatorColor="?attr/colorPrimary"
+            app:trackColor="?attr/colorSurfaceVariant" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

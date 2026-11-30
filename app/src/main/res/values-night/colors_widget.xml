@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores base modo oscuro para widgets (M3 fallback) -->
+    <color name="widget_background">@color/md_theme_dark_surfaceContainerLowest</color>
+    <color name="widget_on_background">@color/md_theme_dark_onSurface</color>
+    <color name="widget_on_background_variant">@color/md_theme_dark_onSurfaceVariant</color>
+    <color name="widget_primary">@color/md_theme_dark_primary</color>
+    <color name="widget_on_primary">@color/md_theme_dark_onPrimary</color>
+    <color name="widget_secondary_container">@color/md_theme_dark_secondaryContainer</color>
+    <color name="widget_on_secondary_container">@color/md_theme_dark_onSecondaryContainer</color>
+    <color name="widget_divider">@color/md_theme_dark_outlineVariant</color>
+</resources>

@@ -1,0 +1,6 @@
+    <resources>
+        <integer name="orientation">1</integer> <!-- 1 = portrait -->
+
+        <!-- <integer name="orientation">0</integer> -->
+</resources>
+    

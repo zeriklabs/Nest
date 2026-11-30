@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.pixelfox.agenda.HomeFragment"
+        android:label="@string/nav_home_label"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_homeFragment_to_notesFragment"
+            app:destination="@id/nav_notes"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out" />
+        <action
+            android:id="@+id/action_homeFragment_to_tasksFragment"
+            app:destination="@id/nav_tasks"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out" />
+        <action
+            android:id="@+id/action_homeFragment_to_calendarGridFragment"
+            app:destination="@id/calendarGridFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_tasks"
+        android:name="com.pixelfox.agenda.TasksFragment"
+        android:label="@string/label_tasks"
+        tools:layout="@layout/fragment_tasks">
+        <action
+            android:id="@+id/action_tasksFragment_to_calendarGridFragment"
+            app:destination="@id/calendarGridFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out" />
+        <action
+            android:id="@+id/action_tasksFragment_to_nav_groups"
+            app:destination="@id/nav_groups"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/calendarGridFragment"
+        android:name="com.pixelfox.agenda.CalendarGridFragment"
+        android:label="@string/label_calendar_tasks"
+        tools:layout="@layout/fragment_calendar_grid">
+        <action
+            android:id="@+id/action_calendarGridFragment_to_tasksFragment"
+            app:destination="@id/nav_tasks"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_notes"
+        android:name="com.pixelfox.agenda.NotesFragment"
+        android:label="@string/tour_notes_title"
+        tools:layout="@layout/fragment_notes" >
+        <argument
+            android:name="open_dialog"
+            app:argType="boolean"
+            android:defaultValue="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_schedule"
+        android:name="com.pixelfox.agenda.ScheduleFragment"
+        android:label="@string/tour_schedule_title"
+        tools:layout="@layout/fragment_schedule" />
+
+    <fragment
+        android:id="@+id/nav_groups"
+        android:name="com.pixelfox.agenda.GroupsFragment"
+        android:label="@string/tour_groups_title"
+        tools:layout="@layout/fragment_groups" />
+
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.pixelfox.agenda.SettingsFragment"
+        android:label="@string/settings_title"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/nav_notifications"
+        android:name="com.pixelfox.agenda.NotificationsFragment"
+        android:label="@string/nav_notifications_label"
+        tools:layout="@layout/fragment_notifications" />
+
+</navigation>
