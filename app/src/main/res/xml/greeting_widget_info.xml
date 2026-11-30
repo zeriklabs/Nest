@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:updatePeriodMillis="1800000"
+    android:previewLayout="@layout/widget_greeting_unlocked"
+    android:initialLayout="@layout/widget_greeting_locked"
+    android:resizeMode="horizontal"
+    android:widgetCategory="home_screen"
+    android:minResizeWidth="200dp"
+    android:maxResizeWidth="600dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2">
+</appwidget-provider>

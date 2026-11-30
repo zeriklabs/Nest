@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Morning (5:00 - 11:59) -->
+    <string-array name="morning_greetings">
+        <item>Good morning, %1$s!</item>
+        <item>New day, new story!</item>
+        <item>What shall we do today, %1$s?</item>
+        <item>Have an excellent day.</item>
+        <item>Go get \'em today!</item>
+        <item>Ready to start the day?</item>
+        <item>Hi! I hope you rested well.</item>
+        <item>Today is a good day to make progress.</item>
+        <item>Rise and shine! The world awaits you.</item>
+        <item>Coffee in hand and conquer the day.</item>
+    </string-array>
+
+    <!-- Afternoon (12:00 - 18:59) -->
+    <string-array name="afternoon_greetings">
+        <item>Good afternoon, %1$s!</item>
+        <item>How is your day going, %1$s?</item>
+        <item>A coffee and keep going.</item>
+        <item>What else do we have for today?</item>
+        <item>How is your afternoon, %1$s?</item>
+        <item>How was your morning, %1$s?</item>
+        <item>Productive afternoon, %1$s?</item>
+        <item>Don\'t forget to take a break, %1$s.</item>
+        <item>Keep it up, you\'re on the right track.</item>
+        <item>Hang in there! We\'re halfway through the day.</item>
+    </string-array>
+
+    <!-- Evening (19:00 - 4:59) -->
+    <string-array name="evening_greetings">
+        <item>Good night, %1$s!</item>
+        <item>Finishing the day?</item>
+        <item>What do we have for tomorrow, %1$s?</item>
+        <item>Rest well, you\'ve earned it.</item>
+        <item>Tomorrow will be another great day!</item>
+        <item>Time to relax and disconnect.</item>
+        <item>Did you finish everything for today?</item>
+        <item>Good night! Time to recharge.</item>
+        <item>Day completed. Time to rest!</item>
+        <item>Don\'t forget to plan your tomorrow.</item>
+    </string-array>
+
+    <!-- Context: No tasks -->
+    <string-array name="no_tasks_greetings">
+        <item>Clear day. Enjoy your free time!</item>
+        <item>It looks like there are no pending tasks today. Relax!</item>
+        <item>Everything up to date! What a good feeling.</item>
+    </string-array>
+
+    <!-- Context: Many tasks (>= 5) -->
+    <string-array name="busy_day_greetings">
+        <item>Busy day, ready to conquer the list?</item>
+        <item>You have several challenges today. You can do it!</item>
+        <item>Give it your all! Your list today is ambitious, %1$s</item>
+        <item>Highly productive day. Organize and you will win!</item>
+        <item>Full schedule, focused mind. Let\'s go!</item>
+    </string-array>
+
+    <!-- Context: Exams (Maximum Priority) -->
+    <string-array name="exam_greetings">
+        <item>Ready for your exam, %1$s?</item>
+        <item>Good luck today with your exam, %1$s!</item>
+        <item>How about a coffee before the exam?</item>
+    </string-array>
+
+    <!-- Context: Exam finished -->
+    <string-array name="post_exam_greetings">
+        <item>Exam finished! How did you feel, %1$s?</item>
+        <item>How was the exam, %1$s?</item>
+        <item>How did it go in that exam, %1$s?</item>
+        <item>Exam finished! A weight off your shoulders</item>
+    </string-array>
+
+    <!-- Context: Birthday -->
+    <string-array name="birthday_greetings">
+        <item>Happy birthday, %1$s!</item>
+        <item>One more trip around the sun, %1$s!</item>
+        <item>🎊🎂🥳</item>
+        <item>Today is your birthday, %1$s!</item>
+    </string-array>
+
+    <!-- Subquotes for Widget -->
+    <string-array name="widget_motivational_quotes">
+        <item>I hope you\'re having a great day. ✨</item>
+        <item>A new day, new opportunities to move forward.</item>
+        <item>Every small effort today builds tomorrow\'s success. 💪</item>
+        <item>Step by step, you\'re closer to your goals. 🎯</item>
+        <item>Stay focused and trust in your potential. 🌟</item>
+        <item>Organize your tasks and conquer the day at your own pace.</item>
+
+        <item>Today\'s consistency is tomorrow\'s achievement.</item>
+        <item>Every great result begins with the decision to try. 🚀</item>
+        <item>Take a short break when needed and keep going.</item>
+        <item>Visualize your goals and make things happen.</item>
+    </string-array>
+
+    <string-array name="widget_exam_quotes">
+        <item>Great success on your exam today! Trust what you\'ve learned. 📝</item>
+        <item>Prepare calmly. You\'re ready to do your best! 🎓</item>
+        <item>Stay focused and trust your preparation. ✨</item>
+    </string-array>
+
+    <string-array name="widget_busy_quotes">
+        <item>Day with multiple challenges. Organize and conquer the list. 📋</item>
+        <item>One step at a time! Discipline overcomes any challenge. ⚡</item>
+        <item>Active schedule, focused mind. You\'ve got this!</item>
+    </string-array>
+
+    <string-array name="widget_no_tasks_quotes">
+        <item>All up to date. Take time to relax and recharge! 🌿</item>
+        <item>Clear day. Enjoy your well-deserved free time. ✨</item>
+        <item>To-do list empty! Time to relax.</item>
+    </string-array>
+</resources>

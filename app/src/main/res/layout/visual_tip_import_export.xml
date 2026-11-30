@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- User 1 -->
+    <FrameLayout
+        android:id="@+id/user1"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/jsonFile"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="8dp"
+            android:src="@mipmap/ic_launcher_round" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="bottom|end"
+            android:src="@drawable/ic_person"
+            app:tint="?attr/colorPrimary" />
+    </FrameLayout>
+
+    <!-- JSON File -->
+    <LinearLayout
+        android:id="@+id/jsonFile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/user2"
+        app:layout_constraintStart_toEndOf="@+id/user1"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_notes_filled"
+            app:tint="?attr/colorTertiary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text=".json"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- User 2 -->
+    <FrameLayout
+        android:id="@+id/user2"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/jsonFile"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="8dp"
+            android:src="@mipmap/ic_launcher_round" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="bottom|end"
+            android:src="@drawable/ic_person"
+            app:tint="?attr/colorSecondary" />
+    </FrameLayout>
+
+    <!-- Arrows -->
+    <ImageView
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:rotation="0"
+        android:src="@drawable/ic_chevron_right"
+        app:layout_constraintBottom_toBottomOf="@+id/jsonFile"
+        app:layout_constraintEnd_toStartOf="@+id/jsonFile"
+        app:layout_constraintTop_toTopOf="@+id/jsonFile"
+        app:tint="?attr/colorOutline" />
+
+    <ImageView
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:rotation="180"
+        android:src="@drawable/ic_chevron_left"
+        app:layout_constraintBottom_toBottomOf="@+id/jsonFile"
+        app:layout_constraintStart_toEndOf="@+id/jsonFile"
+        app:layout_constraintTop_toTopOf="@+id/jsonFile"
+        app:tint="?attr/colorOutline" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

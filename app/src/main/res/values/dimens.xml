@@ -1,0 +1,5 @@
+<resources>
+    <dimen name="hour_height">60dp</dimen>
+    <dimen name="time_column_width">60dp</dimen>
+    <dimen name="dialog_max_width">560dp</dimen>
+</resources>

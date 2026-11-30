@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_main_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_main_background"
+    android:padding="4dp">
+
+    <!-- Cabecera estática con iniciales de los días -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="2dp">
+        <TextView android:layout_width="40dp" android:layout_height="wrap_content" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/monday_chip" android:gravity="center" android:textColor="@color/widget_on_background" android:textStyle="bold" android:textSize="11sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/tuesday_chip" android:gravity="center" android:textColor="@color/widget_on_background" android:textStyle="bold" android:textSize="11sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/wednesday_chip" android:gravity="center" android:textColor="@color/widget_on_background" android:textStyle="bold" android:textSize="11sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/thursday_chip" android:gravity="center" android:textColor="@color/widget_on_background" android:textStyle="bold" android:textSize="11sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/friday_chip" android:gravity="center" android:textColor="@color/widget_on_background" android:textStyle="bold" android:textSize="11sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/saturday_chip" android:gravity="center" android:textColor="@color/widget_on_background" android:textStyle="bold" android:textSize="11sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_table_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Filas de muestra con materias en posiciones variadas para la previsualización -->
+
+        <!-- Fila 08:00 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <TextView android:layout_width="40dp" android:layout_height="match_parent" android:gravity="center_vertical|end" android:paddingEnd="6dp" android:textSize="10sp" android:textColor="@color/widget_on_background_variant" android:text="08:00" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Cálculo" android:background="#1565C0" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Álgebra" android:background="#C62828" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Cálculo" android:background="#1565C0" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Prog" android:background="#E65100" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Física" android:background="#6A1B9A" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+        </LinearLayout>
+
+        <!-- Fila 09:00 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <TextView android:layout_width="40dp" android:layout_height="match_parent" android:gravity="center_vertical|end" android:paddingEnd="6dp" android:textSize="10sp" android:textColor="@color/widget_on_background_variant" android:text="09:00" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#1565C0" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#C62828" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#1565C0" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#E65100" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#6A1B9A" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+        </LinearLayout>
+
+        <!-- Fila 10:00 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <TextView android:layout_width="40dp" android:layout_height="match_parent" android:gravity="center_vertical|end" android:paddingEnd="6dp" android:textSize="10sp" android:textColor="@color/widget_on_background_variant" android:text="10:00" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Química" android:background="#2E7D32" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Inglés" android:background="#0288D1" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Química" android:background="#2E7D32" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Inglés" android:background="#0288D1" />
+        </LinearLayout>
+
+        <!-- Fila 11:00 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <TextView android:layout_width="40dp" android:layout_height="match_parent" android:gravity="center_vertical|end" android:paddingEnd="6dp" android:textSize="10sp" android:textColor="@color/widget_on_background_variant" android:text="11:00" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Física" android:background="#6A1B9A" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#2E7D32" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#0288D1" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Cálculo" android:background="#1565C0" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#0288D1" />
+        </LinearLayout>
+
+        <!-- Fila 12:00 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <TextView android:layout_width="40dp" android:layout_height="match_parent" android:gravity="center_vertical|end" android:paddingEnd="6dp" android:textSize="10sp" android:textColor="@color/widget_on_background_variant" android:text="12:00" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#6A1B9A" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Álgebra" android:background="#C62828" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#1565C0" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Prog" android:background="#E65100" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+        </LinearLayout>
+
+        <!-- Fila 13:00 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <TextView android:layout_width="40dp" android:layout_height="match_parent" android:gravity="center_vertical|end" android:paddingEnd="6dp" android:textSize="10sp" android:textColor="@color/widget_on_background_variant" android:text="13:00" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:text="Prog" android:background="#E65100" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#C62828" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="#E65100" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_empty_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="@string/widget_empty_message_schedule"
+        android:textColor="@color/widget_on_background_variant"
+        android:visibility="gone"/>
+
+</LinearLayout>

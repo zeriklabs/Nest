@@ -1,0 +1,22 @@
+¡Bienvenido a Nest 1.5.2 (Albatros)!
+
+Esta agenda está diseñada para ser el compañero ideal en tu proceso de aprendizaje. Con Nest puedes gestionar recordatorios y notas de forma eficiente, además de colaborar en grupos con tus compañeros.
+
+Novedades de esta versión:
+• Rediseño de Alarmas Urgentes: Ahora los recordatorios urgentes aparecen con una nueva e inmersiva pantalla completa para asegurar que no te los pierdas.
+• Gestión de Tonos Personalizados: Elige sonidos específicos para tus recordatorios de clases, tareas, mensajes de grupos o alarmas urgentes desde los ajustes.
+• Compatibilidad mejorada: Integración total con las políticas de permisos y notificaciones de Android 14 y superior.
+• Exporta tu Horario como Imagen: Descarga o comparte tu horario de clases de forma visual y estilizada.
+• Nuevo Widget de Clase Actual: Consulta en tu pantalla de inicio tu clase activa y la siguiente sin tener que entrar a la app.
+• Comparte Nest con el mundo: Invita a tus amigos a usar Nest desde la pantalla de ajustes.
+• Mejoras de Seguridad y Corrección de Errores: Optimización en alarmas en segundo plano, inicio de sesión y modo oscuro.
+
+Resumen de versiones anteriores
+• Transiciones fluidas entre pantallas y mejor comportamiento de botones flotantes. (1.5.1)
+• Modo Horizontal Mejorado: Diseño de doble pantalla en Tareas y Recordatorios, editor de notas optimizado y bienvenida renovada para tabletas. (1.5.0)
+• Rediseño del sistema de gestión de horarios y reprogramación personalizada de clases. (1.4.3)
+• Organización Mejorada con secciones "Hoy", "Mañana", "Esta semana" y "Sin completar". (1.4.0)
+• Bloqueo de aplicación con PIN, patrón o biometría. (1.1.0)
+• Soporte multi-idioma (Español e Inglés). (1.0.5)
+
+¡Gracias por elegir Nest para organizar tu día a día!

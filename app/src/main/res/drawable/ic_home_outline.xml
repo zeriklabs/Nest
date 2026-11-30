@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+
+    <!-- Techo con punta suavemente redondeada -->
+    <path
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M4,10 L11.1,4.32 C11.63,3.89 12.37,3.89 12.9,4.32 L20,10"/>
+
+    <!-- Cuerpo de la casa y puerta simétrica -->
+    <path
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M5,9.9 V18.5 C5,19.33 5.67,20 6.5,20 H9.5 V15.5 C9.5,14.67 10.17,14 11,14 H13 C13.83,14 14.5,14.67 14.5,15.5 V20 H17.5 C18.33,20 19,19.33 19,18.5 V9.9"/>
+</vector>

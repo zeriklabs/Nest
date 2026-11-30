@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores base modo claro para widgets (M3 fallback) -->
+    <color name="widget_background">@color/md_theme_light_surfaceContainerLowest</color>
+    <color name="widget_on_background">@color/md_theme_light_onSurface</color>
+    <color name="widget_on_background_variant">@color/md_theme_light_onSurfaceVariant</color>
+    <color name="widget_primary">@color/md_theme_light_primary</color>
+    <color name="widget_on_primary">@color/md_theme_light_onPrimary</color>
+    <color name="widget_secondary_container">@color/md_theme_light_secondaryContainer</color>
+    <color name="widget_on_secondary_container">@color/md_theme_light_onSecondaryContainer</color>
+    <color name="widget_divider">@color/md_theme_light_outline</color>
+    <!-- Compatibilidad API < 31 sin Dynamic Colors -->
+</resources>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/taskCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginVertical="6dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="?attr/colorOutlineVariant">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!-- Barra de acento lateral para urgentes -->
+        <View
+            android:id="@+id/taskAccentBar"
+            android:layout_width="6dp"
+            android:layout_height="match_parent"
+            android:background="?attr/colorError"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <!-- Espacio reservado para CheckBox o Icono para evitar empalmes -->
+            <View
+                android:id="@+id/iconAnchor"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <CheckBox
+                android:id="@+id/cbTask"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                app:layout_constraintBottom_toBottomOf="@id/iconAnchor"
+                app:layout_constraintEnd_toEndOf="@id/iconAnchor"
+                app:layout_constraintStart_toStartOf="@id/iconAnchor"
+                app:layout_constraintTop_toTopOf="@id/iconAnchor" />
+
+            <ImageView
+                android:id="@+id/ivEventIcon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/ic_date"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@id/iconAnchor"
+                app:layout_constraintEnd_toEndOf="@id/iconAnchor"
+                app:layout_constraintStart_toStartOf="@id/iconAnchor"
+                app:layout_constraintTop_toTopOf="@id/iconAnchor"
+                app:tint="?attr/colorPrimary"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/tvTaskName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toTopOf="@id/tvTaskDateTime"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/iconAnchor"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed"
+                tools:text="Título del recordatorio" />
+
+            <TextView
+                android:id="@+id/tvTaskDateTime"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="?attr/colorOutline"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toStartOf="@id/tvSubjectTag"
+                app:layout_constraintStart_toStartOf="@id/tvTaskName"
+                app:layout_constraintTop_toBottomOf="@id/tvTaskName"
+                tools:text="25/12/2025 12:00" />
+
+            <TextView
+                android:id="@+id/tvSubjectTag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@id/tvTaskDateTime"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tvTaskDateTime"
+                tools:text="#Matematicas"
+                tools:visibility="visible" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

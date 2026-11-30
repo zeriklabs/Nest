@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:orientation="horizontal"
+    android:layout_margin="0dp"
+    android:padding="0dp">
+
+    <TextView
+        android:id="@+id/row_time_label"
+        android:layout_width="40dp"
+        android:layout_height="match_parent"
+        android:gravity="top|end"
+        android:paddingEnd="6dp"
+        android:paddingTop="2dp"
+        android:textSize="10sp"
+        android:textColor="@color/widget_on_background_variant"
+        android:includeFontPadding="false" />
+
+    <TextView android:id="@+id/day1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:includeFontPadding="false" android:layout_margin="0dp" android:padding="0dp" />
+    <TextView android:id="@+id/day2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:includeFontPadding="false" android:layout_margin="0dp" android:padding="0dp" />
+    <TextView android:id="@+id/day3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:includeFontPadding="false" android:layout_margin="0dp" android:padding="0dp" />
+    <TextView android:id="@+id/day4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:includeFontPadding="false" android:layout_margin="0dp" android:padding="0dp" />
+    <TextView android:id="@+id/day5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:includeFontPadding="false" android:layout_margin="0dp" android:padding="0dp" />
+    <TextView android:id="@+id/day6" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="9sp" android:textColor="@color/widget_on_background" android:textStyle="bold" android:includeFontPadding="false" android:layout_margin="0dp" android:padding="0dp" />
+</LinearLayout>

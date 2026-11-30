@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/nav_home_selector"
+        android:title="@string/nav_home_label"/>
+    <item
+        android:id="@+id/nav_tasks"
+        android:icon="@drawable/nav_reminder_selector"
+        android:title="@string/label_tasks"/>
+    <item
+        android:id="@+id/nav_groups"
+        android:icon="@drawable/nav_groups_selector"
+        android:title="@string/tour_groups_title"/>
+    <item
+        android:id="@+id/nav_notes"
+        android:icon="@drawable/nav_notes_selector"
+        android:title="@string/tour_notes_title"/>
+    <item
+        android:id="@+id/nav_schedule"
+        android:icon="@drawable/nav_schedule_selector"
+        android:title="@string/tour_schedule_title"/>
+</menu>

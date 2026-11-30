@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dynamic Colors (Material You) para Android 12+ (oscuro) -->
+    <color name="widget_background">@android:color/system_neutral1_900</color>
+    <color name="widget_on_background">@android:color/system_neutral1_100</color>
+    <color name="widget_on_background_variant">@android:color/system_neutral2_200</color>
+    <color name="widget_primary">@android:color/system_accent1_200</color>
+    <color name="widget_on_primary">@android:color/system_accent1_800</color>
+    <color name="widget_secondary_container">@android:color/system_accent2_800</color>
+    <color name="widget_on_secondary_container">@android:color/system_accent2_100</color>
+    <color name="widget_divider">@android:color/system_neutral2_700</color>
+</resources>
