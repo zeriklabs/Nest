@@ -648,7 +648,10 @@ public class SettingsActivity extends AppCompatActivity {
                     if (selected != null) {
                         prefs.edit().putLong(CalendarSyncHelper.SELECTED_CALENDAR_ID_KEY, selected.id).apply();
                         updateCalendarSelectionUI();
-                        Toast.makeText(this, R.string.msg_sync_enabled, Toast.LENGTH_SHORT).show();
+                        String syncMessage = (selected.name != null && !selected.name.trim().isEmpty())
+                                ? getString(R.string.msg_sync_enabled_format, selected.name)
+                                : getString(R.string.msg_sync_enabled);
+                        Toast.makeText(this, syncMessage, Toast.LENGTH_SHORT).show();
                         resyncAllReminders();
                     }
                 })

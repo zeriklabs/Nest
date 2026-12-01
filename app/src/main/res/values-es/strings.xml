@@ -343,7 +343,8 @@
     <string name="msg_profile_image_updated">Imagen de perfil actualizada</string>
     <string name="msg_tour_reset">Mensajes de ayuda reiniciados. Reiniciando…</string>
     <string name="msg_backup_success">Copia de seguridad creada correctamente</string>
-    <string name="msg_sync_enabled">Sincronización con Google Calendar activada</string>
+    <string name="msg_sync_enabled">Sincronización con el calendario activada</string>
+    <string name="msg_sync_enabled_format">Sincronización con %1$s activada</string>
     <string name="msg_reminders_synced_format">%1$d recordatorios sincronizados</string>
     <string name="msg_class_discarded_format">Clase \"%1$s\" descartada</string>
     <string name="msg_tomorrow_classes_discarded_format">Clases de mañana (%1$s) descartadas</string>

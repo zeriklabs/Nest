@@ -632,9 +632,12 @@ public class SettingsFragment extends Fragment {
                     if (selected != null) {
                         prefs.edit().putLong(CalendarSyncHelper.SELECTED_CALENDAR_ID_KEY, selected.id).apply();
                         updateCalendarSelectionUI();
-                        
-                        Toast.makeText(requireContext(), R.string.msg_sync_enabled, Toast.LENGTH_SHORT).show();
-                        
+
+                        String syncMessage = (selected.name != null && !selected.name.trim().isEmpty())
+                                ? getString(R.string.msg_sync_enabled_format, selected.name)
+                                : getString(R.string.msg_sync_enabled);
+                        Toast.makeText(requireContext(), syncMessage, Toast.LENGTH_SHORT).show();
+
                         // Re-sincronizar recordatorios al cambiar de calendario
                         resyncAllReminders();
                     }
