@@ -6,43 +6,116 @@
 <title>Nest — Tu estudio, en sintonía</title>
 <meta name="description" content="Nest es tu espacio personal donde tus deberes se ordenan y tus proyectos toman vuelo. Horario inteligente, tareas, notas y grupos, todo en un solo lugar.">
 <style>
+  :root {
+    --primary: #4355B9;
+    --primary-dark: #2f3d8f;
+    --primary-container: #DEE0FF;
+    --on-primary-container: #00105C;
+    --tertiary: #00695C;
+    --tertiary-container: #A7F2E5;
+    --background: #F5F5F5;
+    --surface: #FFFFFF;
+    --on-surface: #1B1B1F;
+    --on-surface-variant: #45464F;
+    --outline: #757680;
+    --note-pink: #FFCDD2;
+    --note-yellow: #FFF9C4;
+    --note-green: #C8E6C9;
+    --note-blue: #BBDEFB;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a1a2e; background: #f7f7fb; line-height: 1.6; }
-  header { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #a855f7 100%); color: #fff; padding: 72px 24px 64px; text-align: center; }
-  header h1 { font-size: 3rem; letter-spacing: -1px; }
-  header h1 span { font-weight: 300; }
-  header p.tagline { font-size: 1.3rem; margin-top: 12px; opacity: .95; }
-  header p.sub { max-width: 640px; margin: 20px auto 0; opacity: .85; font-size: 1.05rem; }
-  .play-badge { margin-top: 32px; display: inline-block; }
-  .play-badge img { height: 72px; }
-  main { max-width: 960px; margin: 0 auto; padding: 48px 24px; }
-  h2 { font-size: 1.8rem; margin-bottom: 8px; text-align: center; }
-  p.lead { text-align: center; color: #555; max-width: 680px; margin: 0 auto 40px; }
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-  .card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--on-surface); background: var(--background); line-height: 1.6; }
+
+  /* Barra superior */
+  nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #e4e4ec; }
+  nav .logo { font-size: 1.35rem; font-weight: 800; color: var(--primary); letter-spacing: -.5px; }
+  nav .logo span { color: var(--tertiary); }
+  nav a.nav-cta { background: var(--primary); color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 20px; border-radius: 999px; }
+  nav a.nav-cta:hover { background: var(--primary-dark); }
+
+  /* Hero */
+  header { background: linear-gradient(135deg, var(--primary) 0%, #5a3fb8 55%, var(--tertiary) 130%); color: #fff; padding: 72px 24px 80px; }
+  .hero { max-width: 1020px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; justify-content: center; }
+  .hero-text { flex: 1 1 420px; max-width: 560px; }
+  .badge-version { display: inline-block; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); color: #fff; font-size: .85rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+  header h1 { font-size: 3.2rem; line-height: 1.05; letter-spacing: -1.5px; }
+  header p.tagline { font-size: 1.35rem; margin-top: 14px; font-weight: 500; color: #dfe3ff; }
+  header p.sub { margin-top: 16px; font-size: 1.05rem; opacity: .9; max-width: 520px; }
+  .play-badge { margin-top: 28px; display: inline-block; transition: transform .15s ease; }
+  .play-badge:hover { transform: translateY(-2px); }
+  .play-badge img { height: 68px; }
+
+  /* Mockup de teléfono */
+  .phone { flex: 0 0 auto; width: 250px; background: #111; border-radius: 36px; padding: 12px; box-shadow: 0 24px 48px rgba(0,0,0,.35); }
+  .phone-screen { background: var(--background); border-radius: 26px; overflow: hidden; padding: 18px 14px 20px; }
+  .phone-screen .app-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .phone-screen .app-bar b { color: var(--primary); font-size: 1.05rem; }
+  .phone-screen .app-bar span { background: var(--primary-container); color: var(--on-primary-container); font-size: .7rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .mini-card { background: var(--surface); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); font-size: .82rem; }
+  .mini-card b { display: block; font-size: .9rem; }
+  .mini-card span { color: var(--on-surface-variant); font-size: .78rem; }
+  .mini-note { border-radius: 14px; padding: 12px 14px; font-size: .82rem; }
+  .mini-note.pink { background: var(--note-pink); }
+  .mini-note.green { background: var(--note-green); margin-top: 10px; }
+  .mini-chip { display: inline-block; margin-top: 8px; background: var(--tertiary-container); color: #00201a; font-size: .72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+
+  main { max-width: 1020px; margin: 0 auto; padding: 64px 24px; }
+  h2 { font-size: 1.9rem; letter-spacing: -.5px; margin-bottom: 8px; text-align: center; }
+  p.lead { text-align: center; color: var(--on-surface-variant); max-width: 680px; margin: 0 auto 44px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+  .card { background: var(--surface); border-radius: 20px; padding: 26px; box-shadow: 0 2px 12px rgba(27,27,31,.06); transition: transform .15s ease, box-shadow .15s ease; border-top: 4px solid var(--primary); }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(27,27,31,.12); }
+  .card:nth-child(2) { border-top-color: var(--tertiary); }
+  .card:nth-child(3) { border-top-color: #e57373; }
+  .card:nth-child(4) { border-top-color: #64b5f6; }
+  .card:nth-child(5) { border-top-color: #81c784; }
+  .card:nth-child(6) { border-top-color: #ffb74d; }
   .card .icon { font-size: 2rem; }
   .card h3 { margin: 12px 0 6px; font-size: 1.15rem; }
-  .card p { color: #555; font-size: .98rem; }
-  .why { margin-top: 56px; }
-  .why ul { list-style: none; max-width: 640px; margin: 24px auto 0; }
-  .why li { background: #fff; border-radius: 12px; padding: 14px 20px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
-  .why li strong { color: #4f46e5; }
-  .cta { text-align: center; margin-top: 56px; }
-  .cta a.button { display: inline-block; background: #4f46e5; color: #fff; text-decoration: none; font-weight: 600; font-size: 1.1rem; padding: 14px 32px; border-radius: 999px; }
-  .cta a.button:hover { background: #4338ca; }
-  footer { text-align: center; padding: 32px 24px 48px; color: #777; font-size: .92rem; }
-  footer a { color: #4f46e5; text-decoration: none; margin: 0 8px; }
+  .card p { color: var(--on-surface-variant); font-size: .98rem; }
+
+  .why { margin-top: 72px; }
+  .why ul { list-style: none; max-width: 680px; margin: 28px auto 0; }
+  .why li { background: var(--surface); border-radius: 16px; padding: 16px 22px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(27,27,31,.05); }
+  .why li strong { color: var(--primary); }
+
+  .cta { text-align: center; margin-top: 72px; background: var(--primary-container); border-radius: 24px; padding: 44px 24px; }
+  .cta h2 { color: var(--on-primary-container); }
+  .cta p { color: var(--on-primary-container); opacity: .85; margin-bottom: 24px; }
+  .cta a.button { display: inline-block; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 15px 34px; border-radius: 999px; }
+  .cta a.button:hover { background: var(--primary-dark); }
+
+  footer { text-align: center; padding: 36px 24px 52px; color: var(--on-surface-variant); font-size: .92rem; }
+  footer a { color: var(--primary); text-decoration: none; margin: 0 8px; }
   footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
+<nav>
+  <div class="logo">Nest<span>🪹</span></div>
+  <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">Descargar</a>
+</nav>
 <header>
-  <h1>Nest <span>🪹</span></h1>
-  <p class="tagline">Tu estudio, en sintonía.</p>
-  <p class="sub">Dale vuelo a tu organización con Nest. Es más que una agenda: es tu espacio personal donde tus deberes se ordenan y tus proyectos toman vuelo.</p>
-  <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">
-    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/es-419_badge_web_generic.png" alt="Disponible en Google Play">
-  </a>
+  <div class="hero">
+    <div class="hero-text">
+      <span class="badge-version">Versión 1.5.2 «Albatros»</span>
+      <h1>Tu estudio,<br>en sintonía.</h1>
+      <p class="tagline">Dale vuelo a tu organización con Nest.</p>
+      <p class="sub">Es más que una agenda: es tu espacio personal donde tus deberes se ordenan y tus proyectos toman vuelo.</p>
+      <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">
+        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/es-419_badge_web_generic.png" alt="Disponible en Google Play">
+      </a>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="phone-screen">
+        <div class="app-bar"><b>Nest 🪹</b><span>Hoy</span></div>
+        <div class="mini-card"><b>📚 Proyecto final de robótica</b><span>Entrega · 3 de diciembre</span><span class="mini-chip">Prioridad alta</span></div>
+        <div class="mini-card"><b>🗓️ Horario de hoy</b><span>Apps móviles · 9:00 — 11:00</span></div>
+        <div class="mini-note pink">📝 Recordar: cargar la batería del carrito</div>
+        <div class="mini-note green">💡 Idea: encuestas para el grupo</div>
+      </div>
+    </div>
+  </div>
 </header>
 <main>
   <h2>¿Qué vas a encontrar en Nest?</h2>
@@ -90,6 +163,8 @@
   </div>
 
   <div class="cta">
+    <h2>El control de tu semestre empieza aquí</h2>
+    <p>Descarga Nest hoy mismo y transforma la manera en que organizas tus días.</p>
     <a class="button" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">Descargar gratis en Google Play</a>
   </div>
 </main>
