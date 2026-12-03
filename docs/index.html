@@ -47,17 +47,7 @@
 
   /* Mockup de teléfono */
   .phone { flex: 0 0 auto; width: 250px; background: #111; border-radius: 36px; padding: 12px; box-shadow: 0 24px 48px rgba(0,0,0,.35); }
-  .phone-screen { background: var(--background); border-radius: 26px; overflow: hidden; padding: 18px 14px 20px; }
-  .phone-screen .app-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .phone-screen .app-bar b { color: var(--primary); font-size: 1.05rem; }
-  .phone-screen .app-bar span { background: var(--primary-container); color: var(--on-primary-container); font-size: .7rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-  .mini-card { background: var(--surface); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); font-size: .82rem; }
-  .mini-card b { display: block; font-size: .9rem; }
-  .mini-card span { color: var(--on-surface-variant); font-size: .78rem; }
-  .mini-note { border-radius: 14px; padding: 12px 14px; font-size: .82rem; }
-  .mini-note.pink { background: var(--note-pink); }
-  .mini-note.green { background: var(--note-green); margin-top: 10px; }
-  .mini-chip { display: inline-block; margin-top: 8px; background: var(--tertiary-container); color: #00201a; font-size: .72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .phone img { width: 100%; display: block; border-radius: 26px; }
 
   main { max-width: 1020px; margin: 0 auto; padding: 64px 24px; }
   h2 { font-size: 1.9rem; letter-spacing: -.5px; margin-bottom: 8px; text-align: center; }
@@ -112,14 +102,8 @@
         <img src="https://play.google.com/intl/en_us/badges/static/images/badges/es-419_badge_web_generic.png" alt="Disponible en Google Play">
       </a>
     </div>
-    <div class="phone" aria-hidden="true">
-      <div class="phone-screen">
-        <div class="app-bar"><b>Nest 🪹</b><span>Hoy</span></div>
-        <div class="mini-card"><b>📚 Proyecto final de robótica</b><span>Entrega · 3 de diciembre</span><span class="mini-chip">Prioridad alta</span></div>
-        <div class="mini-card"><b>🗓️ Horario de hoy</b><span>Apps móviles · 9:00 — 11:00</span></div>
-        <div class="mini-note pink">📝 Recordar: cargar la batería del carrito</div>
-        <div class="mini-note green">💡 Idea: encuestas para el grupo</div>
-      </div>
+    <div class="phone">
+      <img src="screenshots/captura-5.jpg" alt="Pantalla de inicio de la app Nest con los recordatorios y notas del día">
     </div>
   </div>
 </header>
