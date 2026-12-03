@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nest — Tu estudio, en sintonía</title>
+<meta name="description" content="Nest es tu espacio personal donde tus deberes se ordenan y tus proyectos toman vuelo. Horario inteligente, tareas, notas y grupos, todo en un solo lugar.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a1a2e; background: #f7f7fb; line-height: 1.6; }
+  header { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #a855f7 100%); color: #fff; padding: 72px 24px 64px; text-align: center; }
+  header h1 { font-size: 3rem; letter-spacing: -1px; }
+  header h1 span { font-weight: 300; }
+  header p.tagline { font-size: 1.3rem; margin-top: 12px; opacity: .95; }
+  header p.sub { max-width: 640px; margin: 20px auto 0; opacity: .85; font-size: 1.05rem; }
+  .play-badge { margin-top: 32px; display: inline-block; }
+  .play-badge img { height: 72px; }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 24px; }
+  h2 { font-size: 1.8rem; margin-bottom: 8px; text-align: center; }
+  p.lead { text-align: center; color: #555; max-width: 680px; margin: 0 auto 40px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  .card .icon { font-size: 2rem; }
+  .card h3 { margin: 12px 0 6px; font-size: 1.15rem; }
+  .card p { color: #555; font-size: .98rem; }
+  .why { margin-top: 56px; }
+  .why ul { list-style: none; max-width: 640px; margin: 24px auto 0; }
+  .why li { background: #fff; border-radius: 12px; padding: 14px 20px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+  .why li strong { color: #4f46e5; }
+  .cta { text-align: center; margin-top: 56px; }
+  .cta a.button { display: inline-block; background: #4f46e5; color: #fff; text-decoration: none; font-weight: 600; font-size: 1.1rem; padding: 14px 32px; border-radius: 999px; }
+  .cta a.button:hover { background: #4338ca; }
+  footer { text-align: center; padding: 32px 24px 48px; color: #777; font-size: .92rem; }
+  footer a { color: #4f46e5; text-decoration: none; margin: 0 8px; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Nest <span>🪹</span></h1>
+  <p class="tagline">Tu estudio, en sintonía.</p>
+  <p class="sub">Dale vuelo a tu organización con Nest. Es más que una agenda: es tu espacio personal donde tus deberes se ordenan y tus proyectos toman vuelo.</p>
+  <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">
+    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/es-419_badge_web_generic.png" alt="Disponible en Google Play">
+  </a>
+</header>
+<main>
+  <h2>¿Qué vas a encontrar en Nest?</h2>
+  <p class="lead">Diseñada para estudiantes que buscan claridad y eficiencia, con una interfaz moderna, limpia y personalizable.</p>
+  <div class="features">
+    <div class="card">
+      <div class="icon">🗓️</div>
+      <h3>Horario inteligente</h3>
+      <p>Configura tus asignaturas y tu agenda en una sola pasada. ¿Un día festivo o una clase cancelada? Descarta sesiones específicas sin alterar tu cronograma general.</p>
+    </div>
+    <div class="card">
+      <div class="icon">✅</div>
+      <h3>Tareas y recordatorios</h3>
+      <p>Gestiona tus deberes, exámenes y proyectos con precisión. Clasifica tus pendientes por categorías, márcalos como prioridad e importa tareas directamente desde tus grupos.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h3>Notas</h3>
+      <p>Captura tus ideas antes de que se escapen. Organiza tus pensamientos en notas de colores y agrúpalas por libretas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">👥</div>
+      <h3>Grupos</h3>
+      <p>Crea o únete a grupos para compartir tareas, realizar encuestas y mantenerte al tanto de las novedades. La organización es mejor en equipo.</p>
+    </div>
+    <div class="card">
+      <div class="icon">☁️</div>
+      <h3>Sincronización en la nube</h3>
+      <p>Tus datos viajan contigo: tus notas y tareas se mantienen seguras y sincronizadas entre todos tus dispositivos.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📴</div>
+      <h3>Modo offline</h3>
+      <p>Sigue trabajando sin conexión; tus cambios se sincronizarán automáticamente al volver a internet.</p>
+    </div>
+  </div>
+
+  <div class="why">
+    <h2>¿Por qué elegir Nest?</h2>
+    <ul>
+      <li><strong>Diseño moderno:</strong> una interfaz limpia y fluida basada en Material 3.</li>
+      <li><strong>Privacidad total:</strong> tus datos se mantienen seguros en todo momento.</li>
+      <li><strong>Hecha para progresar:</strong> porque un nido no es para quedarse, sino para prepararse y volar alto.</li>
+    </ul>
+  </div>
+
+  <div class="cta">
+    <a class="button" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">Descargar gratis en Google Play</a>
+  </div>
+</main>
+<footer>
+  <p>Nest · Versión 1.5.2 «Albatros» · Hecha con 💜 por <strong>Zerik Labs</strong></p>
+  <p>
+    <a href="https://github.com/zeriklabs/Nest">Código en GitHub</a> ·
+    <a href="https://github.com/zeriklabs/Nest/blob/main/Pol%C3%ADtica%20de%20Privacidad.md">Política de Privacidad</a> ·
+    <a href="https://github.com/zeriklabs/Nest/blob/main/T%C3%A9rminos%20y%20condiciones.md">Términos y condiciones</a>
+  </p>
+</footer>
+</body>
+</html>
