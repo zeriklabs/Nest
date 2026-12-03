@@ -6,193 +6,649 @@
 <title>Nest — Tu estudio, en sintonía</title>
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="description" content="Nest es tu espacio personal donde tus deberes se ordenan y tus proyectos toman vuelo. Horario inteligente, tareas, notas y grupos, todo en un solo lugar.">
+<meta name="theme-color" content="#4355B9">
+<meta property="og:title" content="Nest — Tu estudio, en sintonía">
+<meta property="og:description" content="Horario inteligente, tareas, notas y grupos, todo en un solo lugar.">
+<meta property="og:image" content="screenshots/captura-5.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --primary: #4355B9;
-    --primary-dark: #2f3d8f;
-    --primary-container: #DEE0FF;
-    --on-primary-container: #00105C;
-    --tertiary: #00695C;
-    --tertiary-container: #A7F2E5;
-    --background: #F5F5F5;
-    --surface: #FFFFFF;
-    --on-surface: #1B1B1F;
-    --on-surface-variant: #45464F;
-    --outline: #757680;
-    --note-pink: #FFCDD2;
-    --note-yellow: #FFF9C4;
-    --note-green: #C8E6C9;
-    --note-blue: #BBDEFB;
+    --indigo: #4355B9;
+    --indigo-deep: #2F3D8F;
+    --ink: #12164A;
+    --ink-soft: #4A4C72;
+    --mist: #EEF0FF;
+    --lavender: #DEE0FF;
+    --teal: #00695C;
+    --mint: #A7F2E5;
+    --sun: #FFE27A;
+    --pink: #FFCDD2;
+    --yellow: #FFF9C4;
+    --green: #C8E6C9;
+    --blue: #BBDEFB;
+    --wrap: 1120px;
+    --font: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --dots: radial-gradient(circle, rgba(255,255,255,.16) 1.3px, transparent 1.6px);
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--on-surface); background: var(--background); line-height: 1.6; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--mist); -webkit-font-smoothing: antialiased; font-optical-sizing: auto; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 8px; }
+  .on-light :focus-visible { outline-color: var(--indigo); }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  section[id] { scroll-margin-top: 72px; }
+  .ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* Botones */
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: inherit; font-weight: 700; text-decoration: none; border: 0; border-radius: 999px; cursor: pointer; transition: transform .15s ease, background-color .15s ease; }
+  .btn-sun { background: var(--sun); color: var(--ink); padding: 10px 20px; font-size: .95rem; }
+  .btn-sun:hover { background: #FFD447; transform: translateY(-1px); }
+  .btn-lg { padding: 18px 30px; font-size: 1.1rem; }
 
   /* Barra superior */
-  nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #e4e4ec; }
-  nav .logo { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 800; color: var(--primary); letter-spacing: -.5px; }
-  nav .logo img { width: 38px; height: 38px; border-radius: 11px; display: block; }
-  nav a.nav-cta { background: var(--primary); color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 20px; border-radius: 999px; }
-  nav a.nav-cta:hover { background: var(--primary-dark); }
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(67,85,185,.92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid rgba(255,255,255,.1); }
+  .nav-inner { display: flex; align-items: center; gap: 24px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 1.4rem; letter-spacing: -.02em; text-decoration: none; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; }
+  .nav-links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .nav-link { color: #E3E6FF; text-decoration: none; font-weight: 600; font-size: .95rem; padding: 8px 14px; border-radius: 999px; }
+  .nav-link:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .nav-links .btn-sun { margin-left: 8px; }
 
   /* Hero */
-  header { background: linear-gradient(135deg, var(--primary) 0%, #5a3fb8 55%, var(--tertiary) 130%); color: #fff; padding: 72px 24px 80px; }
-  .hero { max-width: 1020px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; justify-content: center; }
-  .hero-text { flex: 1 1 420px; max-width: 560px; }
-  .badge-version { display: inline-block; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); color: #fff; font-size: .85rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
-  header h1 { font-size: 3.2rem; line-height: 1.05; letter-spacing: -1.5px; }
-  header p.tagline { font-size: 1.35rem; margin-top: 14px; font-weight: 500; color: #dfe3ff; }
-  header p.sub { margin-top: 16px; font-size: 1.05rem; opacity: .9; max-width: 520px; }
-  .play-badge { margin-top: 28px; display: inline-block; transition: transform .15s ease; }
+  .hero { position: relative; overflow: hidden; background-color: var(--indigo); background-image: var(--dots); background-size: 24px 24px; color: #fff; }
+  .flight { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .trail-reveal { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 3.2s cubic-bezier(.45,0,.25,1) 1.1s forwards; }
+  .bird { opacity: 0; animation: appear .3s ease 1.1s forwards; }
+  .wing { transform-origin: 0 0; animation: flap .42s ease-in-out 1.1s 7 alternate; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes appear { to { opacity: 1; } }
+  @keyframes flap { to { transform: scaleY(.35); } }
+
+  .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 48px; padding-top: 72px; padding-bottom: 104px; }
+  .version { display: inline-flex; align-items: center; gap: 8px; background: var(--sun); color: var(--ink); font-weight: 700; font-size: .9rem; padding: 7px 14px 7px 10px; border-radius: 10px; rotate: -2deg; margin-bottom: 28px; box-shadow: 0 5px 0 rgba(18,22,74,.25); }
+  .version .ic { width: 20px; height: 20px; }
+  .hero-title { font-size: clamp(3.2rem, 7.4vw, 6.3rem); line-height: .9; letter-spacing: -.04em; font-weight: 800; }
+  .tagline { margin-top: 26px; font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; line-height: 1.3; }
+  .hero-sub { margin-top: 10px; max-width: 44ch; color: #DDE1FF; }
+  .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .play-badge { display: inline-block; margin-left: -10px; transition: transform .15s ease; }
   .play-badge:hover { transform: translateY(-2px); }
-  .play-badge img { height: 68px; }
+  .play-badge img { height: 66px; width: auto; }
+  .link-ghost { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: rgba(255,255,255,.45); }
+  .link-ghost:hover { text-decoration-color: #fff; }
 
-  /* Mockup de teléfono */
-  .phone { flex: 0 0 auto; width: 250px; background: #111; border-radius: 36px; padding: 12px; box-shadow: 0 24px 48px rgba(0,0,0,.35); }
-  .phone img { width: 100%; display: block; border-radius: 26px; }
+  /* Escenario: teléfono + notas pegadas */
+  .stage { position: relative; width: 100%; max-width: 470px; height: 600px; margin: 0 auto; }
+  .phone { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 270px; background: var(--ink); padding: 10px; border-radius: 44px; box-shadow: 0 40px 60px -20px rgba(10,12,50,.6), inset 0 0 0 2px rgba(255,255,255,.08); animation: rise .8s cubic-bezier(.2,.8,.2,1) .1s both; }
+  .phone img { width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; border-radius: 35px; background: #fff; }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 
-  main { max-width: 1020px; margin: 0 auto; padding: 64px 24px; }
-  h2 { font-size: 1.9rem; letter-spacing: -.5px; margin-bottom: 8px; text-align: center; }
-  p.lead { text-align: center; color: var(--on-surface-variant); max-width: 680px; margin: 0 auto 44px; }
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
-  .card { background: var(--surface); border-radius: 20px; padding: 26px; box-shadow: 0 2px 12px rgba(27,27,31,.06); transition: transform .15s ease, box-shadow .15s ease; border-top: 4px solid var(--primary); }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(27,27,31,.12); }
-  .card:nth-child(2) { border-top-color: var(--tertiary); }
-  .card:nth-child(3) { border-top-color: #e57373; }
-  .card:nth-child(4) { border-top-color: #64b5f6; }
-  .card:nth-child(5) { border-top-color: #81c784; }
-  .card:nth-child(6) { border-top-color: #ffb74d; }
-  .card .icon { font-size: 2rem; }
-  .card h3 { margin: 12px 0 6px; font-size: 1.15rem; }
-  .card p { color: var(--on-surface-variant); font-size: .98rem; }
+  .sticker { position: absolute; z-index: 2; color: var(--ink); border-radius: 16px; padding: 14px 16px; font-size: .9rem; line-height: 1.3; rotate: var(--r, 0deg); box-shadow: 0 18px 28px -14px rgba(10,12,50,.55); animation: stick .55s cubic-bezier(.2,.9,.3,1.25) var(--d, 0s) both; }
+  .sticker strong { display: block; font-weight: 700; }
+  .sticker small { display: block; font-size: .8rem; opacity: .75; margin-top: 2px; }
+  .tape::before { content: ""; position: absolute; top: -10px; left: 50%; width: 58px; height: 20px; translate: -50% 0; rotate: -5deg; background: rgba(255,255,255,.6); border-radius: 3px; }
+  @keyframes stick { from { opacity: 0; transform: translateY(-18px) scale(1.15); } to { opacity: 1; transform: none; } }
+  .st-exam { --r: -7deg; --d: .45s; top: 46px; left: -14px; width: 178px; background: var(--pink); }
+  .st-exam .flag { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font-size: .74rem; font-weight: 700; color: #8A1C2B; background: rgba(255,255,255,.55); padding: 2px 8px; border-radius: 999px; }
+  .st-exam .flag .ic { width: 13px; height: 13px; }
+  .st-task { --r: 5deg; --d: .6s; top: 168px; right: -30px; background: #fff; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; }
+  .st-task .check { width: 28px; height: 28px; border-radius: 9px; background: var(--teal); color: #fff; display: grid; place-items: center; }
+  .st-task .check .ic { width: 16px; height: 16px; stroke-width: 3; }
+  .st-note { --r: 4deg; --d: .75s; bottom: 128px; left: -34px; width: 160px; background: var(--yellow); font-weight: 600; }
+  .st-group { --r: -4deg; --d: .9s; bottom: 34px; right: -10px; background: var(--mint); display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 14px; }
 
-  .gallery { display: flex; gap: 22px; overflow-x: auto; padding: 12px 4px 24px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
-  .shot { flex: 0 0 230px; scroll-snap-align: start; text-align: center; }
-  .shot img { width: 100%; border-radius: 24px; border: 6px solid #1b1b1f; box-shadow: 0 10px 24px rgba(27,27,31,.18); display: block; }
-  .shot p { margin-top: 12px; font-weight: 600; font-size: .98rem; }
-  .shot span { color: var(--on-surface-variant); font-size: .88rem; }
+  .avatars { display: flex; padding-left: 8px; }
+  .av { width: 30px; height: 30px; border-radius: 50%; margin-left: -8px; border: 2px solid var(--av-border, #fff); display: grid; place-items: center; font-size: .78rem; font-weight: 800; color: var(--ink); }
+  .av-1 { background: var(--pink); } .av-2 { background: var(--sun); } .av-3 { background: var(--blue); }
 
-  .why { margin-top: 72px; }
-  .why ul { list-style: none; max-width: 680px; margin: 28px auto 0; }
-  .why li { background: var(--surface); border-radius: 16px; padding: 16px 22px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(27,27,31,.05); }
-  .why li strong { color: var(--primary); }
+  /* Secciones claras */
+  .section { padding: 120px 0; }
+  .section-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px 48px; align-items: end; margin-bottom: 48px; }
+  .h2 { font-size: clamp(2.1rem, 4.2vw, 3.25rem); line-height: 1; letter-spacing: -.03em; font-weight: 800; }
+  .section-head p { color: var(--ink-soft); max-width: 46ch; font-size: 1.125rem; }
 
-  .cta { text-align: center; margin-top: 72px; background: var(--primary-container); border-radius: 24px; padding: 44px 24px; }
-  .cta h2 { color: var(--on-primary-container); }
-  .cta p { color: var(--on-primary-container); opacity: .85; margin-bottom: 24px; }
-  .cta a.button { display: inline-block; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 15px 34px; border-radius: 999px; }
-  .cta a.button:hover { background: var(--primary-dark); }
+  /* Bento de funciones */
+  .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+  .tile { border-radius: 28px; padding: 30px; display: flex; flex-direction: column; gap: 26px; overflow: hidden; }
+  .tile h3 { font-size: 1.45rem; line-height: 1.15; letter-spacing: -.015em; font-weight: 750; }
+  .tile p { margin-top: 8px; color: var(--ink-soft); max-width: 42ch; }
+  .t-horario { grid-column: span 4; background: #fff; flex-direction: row; align-items: center; gap: 32px; }
+  .t-horario .tile-copy { flex: 1 1 34%; }
+  .t-horario .sched { flex: 1 1 66%; }
+  .t-tareas { grid-column: span 2; grid-row: span 2; background: var(--mint); }
+  .t-tareas p { color: #0E3F38; }
+  .t-notas { grid-column: span 2; background: var(--lavender); }
+  .t-grupos { grid-column: span 2; background: #fff; }
+  .t-nube { grid-column: span 6; background-color: var(--indigo); background-image: var(--dots); background-size: 24px 24px; color: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; }
+  .t-nube p { color: #DDE1FF; }
+  .half { padding: 34px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .half + .half { border-left: 2px dashed rgba(255,255,255,.25); }
 
-  footer { text-align: center; padding: 36px 24px 52px; color: var(--on-surface-variant); font-size: .92rem; }
-  footer a { color: var(--primary); text-decoration: none; margin: 0 8px; }
-  footer a:hover { text-decoration: underline; }
+  /* Mini horario */
+  .sched { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto repeat(6, 30px); gap: 6px; background: var(--mist); padding: 14px; border-radius: 20px; font-size: .78rem; font-weight: 650; }
+  .sched .d { text-align: center; color: var(--ink-soft); font-weight: 700; }
+  .cls { border-radius: 9px; padding: 5px 8px; line-height: 1.2; overflow: hidden; }
+  .cls small { display: block; font-size: .68rem; font-weight: 600; opacity: .8; }
+  .cls-a { background: var(--lavender); color: #1E2A7A; }
+  .cls-b { background: var(--mint); color: #0E3F38; }
+  .cls-c { background: var(--pink); color: #7A1F2B; }
+  .cls-d { background: var(--blue); color: #0D3A66; }
+  .cls-e { background: var(--yellow); color: #5C4A00; }
+  .cls-off { border: 1.5px dashed #9A9CC2; color: #6E709A; }
+  .cls-off span { text-decoration: line-through; }
+
+  /* Mini tareas */
+  .task-wrap { margin-top: auto; }
+  .task-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .task-filters span { font-size: .75rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,.55); color: #0E3F38; }
+  .task-filters .on { background: var(--teal); color: #fff; }
+  .tasks { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .task { display: flex; gap: 12px; align-items: flex-start; background: #fff; border-radius: 16px; padding: 12px 14px; }
+  .box { flex: none; width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--teal); margin-top: 2px; display: grid; place-items: center; color: #fff; }
+  .box .ic { width: 13px; height: 13px; stroke-width: 3.5; }
+  .task-done .box { background: var(--teal); }
+  .task-done .t-title { text-decoration: line-through; color: #6B7A78; }
+  .t-body { flex: 1; min-width: 0; }
+  .t-title { font-weight: 650; font-size: .95rem; line-height: 1.25; }
+  .t-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--mist); color: var(--indigo-deep); }
+  .tag-prio { background: var(--pink); color: #8A1C2B; }
+  .tag-group { background: var(--lavender); }
+  .t-due { font-size: .78rem; font-weight: 700; color: var(--teal); white-space: nowrap; margin-top: 1px; }
+
+  /* Mini notas */
+  .books { display: flex; gap: 6px; flex-wrap: wrap; }
+  .book { font-size: .75rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,.65); color: var(--indigo-deep); }
+  .book-on { background: var(--indigo); color: #fff; }
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .mnote { border-radius: 14px; padding: 12px; font-size: .82rem; font-weight: 600; line-height: 1.3; min-height: 80px; }
+  .mnote:nth-child(1) { background: var(--pink); }
+  .mnote:nth-child(2) { background: var(--yellow); }
+  .mnote:nth-child(3) { background: var(--green); }
+  .mnote:nth-child(4) { background: var(--blue); }
+
+  /* Mini grupo */
+  .group-card { background: var(--mist); border-radius: 20px; padding: 16px; --av-border: var(--mist); }
+  .g-head { display: flex; align-items: center; gap: 12px; }
+  .g-name { font-weight: 700; font-size: .95rem; line-height: 1.2; }
+  .g-code { font-size: .76rem; color: var(--ink-soft); }
+  .poll-q { font-weight: 650; font-size: .88rem; margin: 14px 0 8px; }
+  .bar { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 12px; margin-top: 6px; background: #fff; border-radius: 10px; font-size: .82rem; font-weight: 650; }
+  .bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--lavender); }
+  .bar span { position: relative; }
+
+  /* Nube y offline */
+  .sync-vis { display: flex; align-items: center; gap: 10px; }
+  .dev { width: 54px; height: 54px; border-radius: 17px; background: rgba(255,255,255,.14); display: grid; place-items: center; flex: none; }
+  .dev .ic { width: 26px; height: 26px; }
+  .cloud { width: 66px; height: 66px; background: var(--sun); color: var(--ink); }
+  .cloud .ic { width: 32px; height: 32px; }
+  .link { flex: 1; max-width: 64px; border-top: 2px dashed rgba(255,255,255,.45); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; background: rgba(255,255,255,.14); padding: 6px 14px 6px 10px; border-radius: 999px; font-size: .86rem; font-weight: 600; }
+  .pill .ic { width: 16px; height: 16px; stroke-width: 3; color: var(--mint); }
+  .net-demo { display: flex; align-items: center; gap: 16px; background: rgba(18,22,74,.35); border-radius: 20px; padding: 16px 18px; }
+  .switch { flex: none; position: relative; width: 60px; height: 34px; border-radius: 999px; border: 0; background: rgba(255,255,255,.22); cursor: pointer; transition: background-color .2s ease; }
+  .knob { position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: translate .2s ease; }
+  .switch[aria-checked="true"] { background: var(--mint); }
+  .switch[aria-checked="true"] .knob { translate: 26px 0; background: var(--teal); }
+  .net-label { display: block; font-size: .78rem; font-weight: 700; color: #C9CDF5; }
+  .t-nube .net-status { margin-top: 2px; color: #fff; font-size: .92rem; line-height: 1.35; }
+  .net-status strong { color: var(--sun); }
+  .is-online .net-status strong { color: var(--mint); }
+
+  /* Galería */
+  .gallery-sec { background: var(--ink); color: #fff; padding: 120px 0; }
+  .gallery-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 44px; }
+  .gallery-head p { color: #C9CDF5; max-width: 46ch; margin-top: 14px; font-size: 1.125rem; }
+  .g-controls { display: flex; gap: 10px; flex: none; }
+  .g-btn { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.3); background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; transition: background-color .15s ease, opacity .15s ease; }
+  .g-btn:hover:not(:disabled) { background: rgba(255,255,255,.1); }
+  .g-btn:disabled { opacity: .3; cursor: default; }
+  .gallery { --pad: max(24px, calc((100% - var(--wrap)) / 2 + 24px)); display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding: 8px var(--pad) 24px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .gallery::-webkit-scrollbar { display: none; }
+  .shot { flex: 0 0 244px; scroll-snap-align: start; }
+  .shot:nth-child(even) { margin-top: 48px; }
+  .frame { background: #262B6B; padding: 8px; border-radius: 38px; }
+  .frame img { width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; border-radius: 30px; background: #fff; }
+  .shot figcaption { margin-top: 16px; }
+  .shot strong { display: block; font-size: 1.1rem; line-height: 1.3; }
+  .shot span { color: #AEB3E8; font-size: .92rem; }
+
+  /* Por qué */
+  .why-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .why-list { list-style: none; margin-top: 40px; display: grid; gap: 28px; }
+  .why-item { display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start; }
+  .why-ic { width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center; background: var(--lavender); color: var(--indigo); }
+  .why-item:nth-child(2) .why-ic { background: var(--mint); color: var(--teal); }
+  .why-item h3 { font-size: 1.3rem; line-height: 1.2; font-weight: 750; letter-spacing: -.01em; }
+  .why-item p { color: var(--ink-soft); margin-top: 4px; }
+  .big-note { position: relative; background: var(--yellow); border-radius: 24px; padding: 60px 44px 40px; rotate: 2deg; box-shadow: 0 30px 40px -24px rgba(18,22,74,.45); }
+  .big-note::before { width: 90px; height: 28px; top: -14px; background: rgba(222,224,255,.85); }
+  .big-note blockquote p { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; font-weight: 750; letter-spacing: -.02em; }
+  .sign { margin-top: 28px; display: flex; align-items: center; gap: 10px; font-weight: 700; color: #5C4A00; }
+
+  /* CTA */
+  .cta-sec { padding: 0 0 120px; }
+  .cta { background-color: var(--indigo); background-image: var(--dots); background-size: 24px 24px; color: #fff; border-radius: 36px; padding: 64px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .cta > div { flex: 1 1 420px; }
+  .cta .btn { flex: none; }
+  .cta .h2 { max-width: 16ch; }
+  .cta p { color: #DDE1FF; margin-top: 14px; max-width: 44ch; }
+  .cta .ic { width: 22px; height: 22px; fill: currentColor; stroke: none; }
+
+  /* Pie */
+  .footer { border-top: 1px solid #D5D8F2; padding: 40px 0 56px; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+  .foot-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--indigo); text-decoration: none; }
+  .foot-brand img { width: 32px; height: 32px; border-radius: 9px; }
+  .foot p { color: var(--ink-soft); font-size: .95rem; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .foot-links a { color: var(--indigo); font-weight: 600; font-size: .95rem; text-decoration: none; }
+  .foot-links a:hover { text-decoration: underline; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 16px; padding-top: 56px; padding-bottom: 72px; }
+    .stage { max-width: 420px; }
+    .section-head { grid-template-columns: 1fr; }
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .t-horario { grid-column: span 2; flex-direction: column; align-items: stretch; }
+    .t-tareas { grid-column: span 2; grid-row: auto; }
+    .t-notas, .t-grupos { grid-column: span 1; }
+    .t-nube { grid-column: span 2; grid-template-columns: 1fr; }
+    .half + .half { border-left: 0; border-top: 2px dashed rgba(255,255,255,.25); }
+    .why-grid { grid-template-columns: 1fr; gap: 56px; }
+    .big-note { max-width: 560px; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 1rem; }
+    .nav-link { display: none; }
+    .flight { display: none; }
+    .stage { height: 500px; max-width: 360px; }
+    .phone { width: 224px; border-radius: 38px; padding: 8px; }
+    .phone img { border-radius: 31px; }
+    .sticker { font-size: .82rem; padding: 11px 13px; }
+    .st-exam { width: 150px; left: -6px; top: 28px; }
+    .st-task { right: -8px; top: 150px; }
+    .st-note { width: 138px; left: -8px; bottom: 110px; }
+    .st-group { right: -4px; bottom: 22px; }
+    .section { padding: 88px 0; }
+    .gallery-sec { padding: 88px 0; }
+    .cta-sec { padding-bottom: 88px; }
+    .t-horario, .t-tareas, .t-notas, .t-grupos, .t-nube { grid-column: 1 / -1; }
+    .bento { grid-template-columns: 1fr; }
+    .tile { padding: 24px; }
+    .t-nube { padding: 0; }
+    .half { padding: 26px 24px; }
+    .sched { padding: 10px; gap: 4px; font-size: .7rem; }
+    .cls { padding: 4px 5px; }
+    .cls small { display: none; }
+    .g-controls { display: none; }
+    .shot { flex-basis: 212px; }
+    .big-note { padding: 52px 28px 32px; }
+    .cta { padding: 44px 24px; border-radius: 28px; }
+    .cta .btn { flex: 1 1 100%; justify-content: center; text-align: center; padding: 16px 20px; font-size: .95rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
-<nav>
-  <div class="logo"><img src="icon.png" alt="Icono de Nest">Nest</div>
-  <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">Descargar</a>
-</nav>
-<header>
-  <div class="hero">
-    <div class="hero-text">
-      <span class="badge-version">Versión 1.5.2 «Albatros»</span>
-      <h1>Tu estudio,<br>en sintonía.</h1>
-      <p class="tagline">Dale vuelo a tu organización con Nest.</p>
-      <p class="sub">Es más que una agenda: es tu espacio personal donde tus deberes se ordenan y tus proyectos toman vuelo.</p>
-      <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">
-        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/es-419_badge_web_generic.png" alt="Disponible en Google Play">
-      </a>
+
+<!-- Íconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bird" viewBox="0 0 24 24"><path d="M2 11c3-2.6 6.2-3 10 .5 3.8-3.5 7-3.1 10-.5"/><path d="M12 11.5v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10.5a4 4 0 0 0 .3-8A6 6 0 0 0 6.2 9.3 4.4 4.4 0 0 0 7 18z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#"><img src="icon.png" alt="">Nest</a>
+    <div class="nav-links">
+      <a class="nav-link" href="#funciones">Funciones</a>
+      <a class="nav-link" href="#capturas">Capturas</a>
+      <a class="btn btn-sun" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">Descargar</a>
     </div>
-    <div class="phone">
-      <img src="screenshots/captura-5.jpg" alt="Pantalla de inicio de la app Nest con los recordatorios y notas del día">
+  </div>
+</nav>
+
+<header class="hero">
+  <!-- Trayectoria de vuelo del albatros -->
+  <svg class="flight" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="flightPath" d="M -80 800 C 220 810 400 730 540 630 C 700 515 760 350 900 262 C 1040 176 1190 150 1310 96"/>
+      <mask id="trailMask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1840" height="1220">
+        <path class="trail-reveal" d="M -80 800 C 220 810 400 730 540 630 C 700 515 760 350 900 262 C 1040 176 1190 150 1310 96" fill="none" stroke="#fff" stroke-width="12" pathLength="1"/>
+      </mask>
+    </defs>
+    <use href="#flightPath" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 12" mask="url(#trailMask)"/>
+    <g class="bird" fill="#fff">
+      <g transform="scale(1.3)">
+        <path class="wing" d="M3 -1.5 C 1 -11 -3 -22 -11 -30 C -7 -20 -6 -10 -4 -1.5 Z"/>
+        <path class="wing" d="M3 1.5 C 1 11 -3 22 -11 30 C -7 20 -6 10 -4 1.5 Z"/>
+        <path d="M17 0 C 14 -2.2 8 -3.4 0 -3.2 C -8 -3 -13 -2 -19 0 C -13 2 -8 3 0 3.2 C 8 3.4 14 2.2 17 0 Z"/>
+      </g>
+      <animateMotion dur="3.2s" begin="1.1s" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .25 1"><mpath href="#flightPath"/></animateMotion>
+    </g>
+  </svg>
+
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <span class="version"><svg class="ic"><use href="#i-bird"/></svg>Versión 1.5.2 «Albatros»</span>
+      <h1 class="hero-title">Tu estudio,<br>en sintonía.</h1>
+      <p class="tagline">Dale vuelo a tu organización con Nest.</p>
+      <p class="hero-sub">Es más que una agenda: es tu espacio personal donde tus deberes se ordenan y tus proyectos toman vuelo.</p>
+      <div class="hero-actions">
+        <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">
+          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/es-419_badge_web_generic.png" alt="Disponible en Google Play">
+        </a>
+        <a class="link-ghost" href="#funciones">Ver qué incluye</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="phone">
+        <img src="screenshots/captura-5.jpg" alt="Pantalla de inicio de la app Nest con los recordatorios y notas del día">
+      </div>
+      <div class="sticker tape st-exam" aria-hidden="true">
+        <strong>Examen de Cálculo</strong>
+        <small>Viernes, 9:00</small>
+        <span class="flag"><svg class="ic"><use href="#i-flag"/></svg>Prioridad</span>
+      </div>
+      <div class="sticker st-task" aria-hidden="true">
+        <span class="check"><svg class="ic"><use href="#i-check"/></svg></span>
+        <span><strong>Práctica de Física</strong><small>Entregada</small></span>
+      </div>
+      <div class="sticker tape st-note" aria-hidden="true">Comprar libreta nueva y marcatextos</div>
+      <div class="sticker st-group" aria-hidden="true">
+        <span class="avatars" style="--av-border: var(--mint)"><span class="av av-1">A</span><span class="av av-2">L</span><span class="av av-3">J</span></span>
+        <span><strong>Equipo 4</strong><small>Nueva encuesta</small></span>
+      </div>
     </div>
   </div>
 </header>
-<main>
-  <h2>¿Qué vas a encontrar en Nest?</h2>
-  <p class="lead">Diseñada para estudiantes que buscan claridad y eficiencia, con una interfaz moderna, limpia y personalizable.</p>
-  <div class="features">
-    <div class="card">
-      <div class="icon">🗓️</div>
-      <h3>Horario inteligente</h3>
-      <p>Configura tus asignaturas y tu agenda en una sola pasada. ¿Un día festivo o una clase cancelada? Descarta sesiones específicas sin alterar tu cronograma general.</p>
-    </div>
-    <div class="card">
-      <div class="icon">✅</div>
-      <h3>Tareas y recordatorios</h3>
-      <p>Gestiona tus deberes, exámenes y proyectos con precisión. Clasifica tus pendientes por categorías, márcalos como prioridad e importa tareas directamente desde tus grupos.</p>
-    </div>
-    <div class="card">
-      <div class="icon">📝</div>
-      <h3>Notas</h3>
-      <p>Captura tus ideas antes de que se escapen. Organiza tus pensamientos en notas de colores y agrúpalas por libretas.</p>
-    </div>
-    <div class="card">
-      <div class="icon">👥</div>
-      <h3>Grupos</h3>
-      <p>Crea o únete a grupos para compartir tareas, realizar encuestas y mantenerte al tanto de las novedades. La organización es mejor en equipo.</p>
-    </div>
-    <div class="card">
-      <div class="icon">☁️</div>
-      <h3>Sincronización en la nube</h3>
-      <p>Tus datos viajan contigo: tus notas y tareas se mantienen seguras y sincronizadas entre todos tus dispositivos.</p>
-    </div>
-    <div class="card">
-      <div class="icon">📴</div>
-      <h3>Modo offline</h3>
-      <p>Sigue trabajando sin conexión; tus cambios se sincronizarán automáticamente al volver a internet.</p>
-    </div>
-  </div>
 
-  <div class="screenshots">
-    <h2>Mira Nest por dentro</h2>
-    <p class="lead">Tu día, tus tareas y tus grupos, siempre a la mano. Desliza para ver más.</p>
-    <div class="gallery">
-      <div class="shot">
-        <img src="screenshots/captura-5.jpg" alt="Pantalla de inicio de Nest con recordatorios y notas recientes" loading="lazy">
-        <p>Inicio</p><span>Tu día en un vistazo</span>
+<main class="on-light">
+  <section id="funciones" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2">¿Qué vas a encontrar en Nest?</h2>
+        <p>Diseñada para estudiantes que buscan claridad y eficiencia, con una interfaz moderna, limpia y personalizable.</p>
       </div>
-      <div class="shot">
-        <img src="screenshots/captura-1.jpg" alt="Lista de recordatorios de Nest con fechas y prioridades" loading="lazy">
-        <p>Recordatorios</p><span>Que nada se te pase</span>
-      </div>
-      <div class="shot">
-        <img src="screenshots/captura-3.jpg" alt="Grupos de Nest con códigos de invitación" loading="lazy">
-        <p>Grupos</p><span>Organízate en equipo</span>
-      </div>
-      <div class="shot">
-        <img src="screenshots/captura-4.jpg" alt="Notas rápidas de Nest en tarjetas de colores" loading="lazy">
-        <p>Notas rápidas</p><span>Ideas en tarjetas de colores</span>
-      </div>
-      <div class="shot">
-        <img src="screenshots/captura-2.jpg" alt="Horario semanal de Nest con las materias de la semana" loading="lazy">
-        <p>Horario semanal</p><span>Todas tus clases ordenadas</span>
+
+      <div class="bento">
+        <article class="tile t-horario">
+          <div class="tile-copy">
+            <h3>Horario inteligente</h3>
+            <p>Configura tus asignaturas y tu agenda en una sola pasada. ¿Un día festivo o una clase cancelada? Descarta sesiones específicas sin alterar tu cronograma general.</p>
+          </div>
+          <div class="sched" aria-hidden="true">
+            <span class="d">Lun</span><span class="d">Mar</span><span class="d">Mié</span><span class="d">Jue</span><span class="d">Vie</span>
+            <span class="cls cls-a" style="grid-column:1;grid-row:2/4">Cálculo<small>7:00</small></span>
+            <span class="cls cls-e" style="grid-column:1;grid-row:5/7">Inglés<small>11:00</small></span>
+            <span class="cls cls-c" style="grid-column:2;grid-row:2/3">Física</span>
+            <span class="cls cls-b" style="grid-column:2;grid-row:4/7">Química<small>9:00</small></span>
+            <span class="cls cls-a" style="grid-column:3;grid-row:2/4">Cálculo<small>7:00</small></span>
+            <span class="cls cls-d" style="grid-column:3;grid-row:5/8">Taller<small>11:00</small></span>
+            <span class="cls cls-off" style="grid-column:4;grid-row:2/4"><span>Física</span><small>Cancelada</small></span>
+            <span class="cls cls-b" style="grid-column:4;grid-row:4/7">Química<small>9:00</small></span>
+            <span class="cls cls-e" style="grid-column:5;grid-row:2/3">Inglés</span>
+            <span class="cls cls-c" style="grid-column:5;grid-row:4/6">Física<small>9:00</small></span>
+          </div>
+        </article>
+
+        <article class="tile t-tareas">
+          <div class="tile-copy">
+            <h3>Tareas y recordatorios</h3>
+            <p>Gestiona tus deberes, exámenes y proyectos con precisión. Clasifica tus pendientes por categorías, márcalos como prioridad e importa tareas directamente desde tus grupos.</p>
+          </div>
+          <div class="task-wrap" aria-hidden="true">
+            <div class="task-filters"><span class="on">Todas</span><span>Tareas</span><span>Exámenes</span><span>Proyectos</span></div>
+          <ul class="tasks">
+            <li class="task">
+              <span class="box"></span>
+              <div class="t-body"><div class="t-title">Práctica de Física</div><div class="t-meta"><span class="tag">Tarea</span><span class="tag tag-prio">Prioridad</span></div></div>
+              <span class="t-due">Hoy</span>
+            </li>
+            <li class="task">
+              <span class="box"></span>
+              <div class="t-body"><div class="t-title">Estudiar para el examen de Cálculo</div><div class="t-meta"><span class="tag">Examen</span></div></div>
+              <span class="t-due">Vie</span>
+            </li>
+            <li class="task">
+              <span class="box"></span>
+              <div class="t-body"><div class="t-title">Avance del proyecto final</div><div class="t-meta"><span class="tag">Proyecto</span><span class="tag tag-group">De Equipo 4</span></div></div>
+              <span class="t-due">Lun</span>
+            </li>
+            <li class="task task-done">
+              <span class="box"><svg class="ic"><use href="#i-check"/></svg></span>
+              <div class="t-body"><div class="t-title">Leer el capítulo 3</div><div class="t-meta"><span class="tag">Lectura</span></div></div>
+            </li>
+          </ul>
+          </div>
+        </article>
+
+        <article class="tile t-notas">
+          <div class="tile-copy">
+            <h3>Notas</h3>
+            <p>Captura tus ideas antes de que se escapen. Organiza tus pensamientos en notas de colores y agrúpalas por libretas.</p>
+          </div>
+          <div aria-hidden="true">
+            <div class="books"><span class="book">Todas</span><span class="book book-on">Física</span><span class="book">Ideas</span></div>
+            <div class="notes">
+              <div class="mnote">Fórmulas para el parcial</div>
+              <div class="mnote">Preguntarle al profe por la práctica</div>
+              <div class="mnote">Llevar bata y USB</div>
+              <div class="mnote">Repasar tiro parabólico</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile t-grupos">
+          <div class="tile-copy">
+            <h3>Grupos</h3>
+            <p>Crea o únete a grupos para compartir tareas, realizar encuestas y mantenerte al tanto de las novedades. La organización es mejor en equipo.</p>
+          </div>
+          <div class="group-card" aria-hidden="true">
+            <div class="g-head">
+              <span class="avatars"><span class="av av-1">A</span><span class="av av-2">L</span><span class="av av-3">J</span></span>
+              <div><div class="g-name">Equipo 4</div><div class="g-code">Código: NST-482</div></div>
+            </div>
+            <p class="poll-q">¿Cuándo nos vemos para el proyecto?</p>
+            <div class="bar" style="--p:64%"><span>Jueves</span><span>64%</span></div>
+            <div class="bar" style="--p:36%"><span>Viernes</span><span>36%</span></div>
+          </div>
+        </article>
+
+        <article class="tile t-nube">
+          <div class="half">
+            <div class="tile-copy">
+              <h3>Sincronización en la nube</h3>
+              <p>Tus datos viajan contigo: tus notas y tareas se mantienen seguras y sincronizadas entre todos tus dispositivos.</p>
+            </div>
+            <div aria-hidden="true" style="display:flex;flex-direction:column;gap:14px">
+              <div class="sync-vis">
+                <span class="dev"><svg class="ic"><use href="#i-phone"/></svg></span>
+                <span class="link"></span>
+                <span class="dev cloud"><svg class="ic"><use href="#i-cloud"/></svg></span>
+                <span class="link"></span>
+                <span class="dev"><svg class="ic"><use href="#i-laptop"/></svg></span>
+              </div>
+              <span class="pill"><svg class="ic"><use href="#i-check"/></svg>Sincronizado hace un momento</span>
+            </div>
+          </div>
+          <div class="half">
+            <div class="tile-copy">
+              <h3>Modo offline</h3>
+              <p>Sigue trabajando sin conexión; tus cambios se sincronizarán automáticamente al volver a internet.</p>
+            </div>
+            <div class="net-demo" id="netDemo">
+              <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="netLabel"><span class="knob"></span></button>
+              <div>
+                <span class="net-label" id="netLabel">Conexión a internet</span>
+                <p class="net-status" aria-live="polite"><strong>Sin conexión.</strong> Tus 2 cambios están guardados y se subirán al reconectar.</p>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
-  </div>
-
-  <div class="why">
-    <h2>¿Por qué elegir Nest?</h2>
-    <ul>
-      <li><strong>Diseño moderno:</strong> una interfaz limpia y fluida basada en Material 3.</li>
-      <li><strong>Privacidad total:</strong> tus datos se mantienen seguros en todo momento.</li>
-      <li><strong>Hecha para progresar:</strong> porque un nido no es para quedarse, sino para prepararse y volar alto.</li>
-    </ul>
-  </div>
-
-  <div class="cta">
-    <h2>El control de tu semestre empieza aquí</h2>
-    <p>Descarga Nest hoy mismo y transforma la manera en que organizas tus días.</p>
-    <a class="button" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">Descargar gratis en Google Play</a>
-  </div>
+  </section>
 </main>
-<footer>
-  <p>Nest · Versión 1.5.2 «Albatros» · Hecha con 💜 por <strong>Zerik Labs</strong></p>
-  <p>
-    <a href="https://github.com/zeriklabs/Nest">Código en GitHub</a> ·
-    <a href="https://github.com/zeriklabs/Nest/blob/main/Pol%C3%ADtica%20de%20Privacidad.md">Política de Privacidad</a> ·
-    <a href="https://github.com/zeriklabs/Nest/blob/main/T%C3%A9rminos%20y%20condiciones.md">Términos y condiciones</a>
-  </p>
-</footer>
+
+<section id="capturas" class="gallery-sec">
+  <div class="wrap gallery-head">
+    <div>
+      <h2 class="h2">Mira Nest por dentro</h2>
+      <p>Tu día, tus tareas y tus grupos, siempre a la mano. Desliza para ver más.</p>
+    </div>
+    <div class="g-controls">
+      <button class="g-btn" type="button" data-dir="-1" aria-label="Captura anterior"><svg class="ic"><use href="#i-left"/></svg></button>
+      <button class="g-btn" type="button" data-dir="1" aria-label="Captura siguiente"><svg class="ic"><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+  <div class="gallery" id="gallery" tabindex="0" aria-label="Capturas de pantalla de Nest">
+    <figure class="shot">
+      <div class="frame"><img src="screenshots/captura-5.jpg" alt="Pantalla de inicio de Nest con recordatorios y notas recientes" loading="lazy"></div>
+      <figcaption><strong>Inicio</strong><span>Tu día en un vistazo</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><img src="screenshots/captura-1.jpg" alt="Lista de recordatorios de Nest con fechas y prioridades" loading="lazy"></div>
+      <figcaption><strong>Recordatorios</strong><span>Que nada se te pase</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><img src="screenshots/captura-3.jpg" alt="Grupos de Nest con códigos de invitación" loading="lazy"></div>
+      <figcaption><strong>Grupos</strong><span>Organízate en equipo</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><img src="screenshots/captura-4.jpg" alt="Notas rápidas de Nest en tarjetas de colores" loading="lazy"></div>
+      <figcaption><strong>Notas rápidas</strong><span>Ideas en tarjetas de colores</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><img src="screenshots/captura-2.jpg" alt="Horario semanal de Nest con las materias de la semana" loading="lazy"></div>
+      <figcaption><strong>Horario semanal</strong><span>Todas tus clases ordenadas</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="on-light">
+  <section class="section">
+    <div class="wrap why-grid">
+      <div>
+        <h2 class="h2">¿Por qué elegir Nest?</h2>
+        <ul class="why-list">
+          <li class="why-item">
+            <span class="why-ic"><svg class="ic"><use href="#i-spark"/></svg></span>
+            <div><h3>Diseño moderno</h3><p>Una interfaz limpia y fluida basada en Material 3.</p></div>
+          </li>
+          <li class="why-item">
+            <span class="why-ic"><svg class="ic"><use href="#i-shield"/></svg></span>
+            <div><h3>Privacidad total</h3><p>Tus datos se mantienen seguros en todo momento.</p></div>
+          </li>
+        </ul>
+      </div>
+      <figure class="big-note tape">
+        <blockquote><p>Un nido no es para quedarse, sino para prepararse y volar alto.</p></blockquote>
+        <figcaption class="sign"><svg class="ic"><use href="#i-bird"/></svg>Hecha para progresar</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cta-sec">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 class="h2">El control de tu semestre empieza aquí</h2>
+          <p>Descarga Nest hoy mismo y transforma la manera en que organizas tus días.</p>
+        </div>
+        <a class="btn btn-sun btn-lg" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5z"/></svg>
+          Descargar gratis en Google Play
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap foot">
+      <a class="foot-brand" href="#"><img src="icon.png" alt="">Nest</a>
+      <p>Versión 1.5.2 «Albatros». Hecha con 💜 por <strong>Zerik Labs</strong>.</p>
+      <nav class="foot-links" aria-label="Enlaces legales">
+        <a href="https://github.com/zeriklabs/Nest">Código en GitHub</a>
+        <a href="https://github.com/zeriklabs/Nest/blob/main/Pol%C3%ADtica%20de%20Privacidad.md">Política de Privacidad</a>
+        <a href="https://github.com/zeriklabs/Nest/blob/main/T%C3%A9rminos%20y%20condiciones.md">Términos y condiciones</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Con movimiento reducido: el albatros aparece directo al final de su vuelo
+  (function () {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var bird = document.querySelector('.bird');
+    var motion = bird && bird.querySelector('animateMotion');
+    var path = document.getElementById('flightPath');
+    if (!motion || !path) return;
+    motion.remove();
+    var len = path.getTotalLength();
+    var p = path.getPointAtLength(len), q = path.getPointAtLength(len - 1);
+    var angle = Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI;
+    bird.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ') rotate(' + angle + ')');
+  })();
+
+  // Galería: botones anterior / siguiente
+  (function () {
+    var gallery = document.getElementById('gallery');
+    var buttons = document.querySelectorAll('.g-btn');
+    function step() {
+      var shot = gallery.querySelector('.shot');
+      return shot ? shot.getBoundingClientRect().width + 28 : 280;
+    }
+    function update() {
+      var max = gallery.scrollWidth - gallery.clientWidth - 2;
+      buttons[0].disabled = gallery.scrollLeft <= 2;
+      buttons[1].disabled = gallery.scrollLeft >= max;
+    }
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        gallery.scrollBy({ left: step() * Number(btn.dataset.dir), behavior: 'smooth' });
+      });
+    });
+    gallery.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  // Demo del modo offline
+  (function () {
+    var demo = document.getElementById('netDemo');
+    var sw = demo.querySelector('.switch');
+    var status = demo.querySelector('.net-status');
+    sw.addEventListener('click', function () {
+      var online = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', String(online));
+      demo.classList.toggle('is-online', online);
+      status.innerHTML = online
+        ? '<strong>Conectado.</strong> Tus cambios ya se sincronizaron.'
+        : '<strong>Sin conexión.</strong> Tus 2 cambios están guardados y se subirán al reconectar.';
+    });
+  })();
+</script>
 </body>
 </html>
