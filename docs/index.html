@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nest — Tu estudio, en sintonía</title>
+<link rel="icon" type="image/png" href="icon.png">
 <meta name="description" content="Nest es tu espacio personal donde tus deberes se ordenan y tus proyectos toman vuelo. Horario inteligente, tareas, notas y grupos, todo en un solo lugar.">
 <style>
   :root {
@@ -28,8 +29,8 @@
 
   /* Barra superior */
   nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #e4e4ec; }
-  nav .logo { font-size: 1.35rem; font-weight: 800; color: var(--primary); letter-spacing: -.5px; }
-  nav .logo span { color: var(--tertiary); }
+  nav .logo { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 800; color: var(--primary); letter-spacing: -.5px; }
+  nav .logo img { width: 38px; height: 38px; border-radius: 11px; display: block; }
   nav a.nav-cta { background: var(--primary); color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 20px; border-radius: 999px; }
   nav a.nav-cta:hover { background: var(--primary-dark); }
 
@@ -88,7 +89,7 @@
 </head>
 <body>
 <nav>
-  <div class="logo">Nest<span>🪹</span></div>
+  <div class="logo"><img src="icon.png" alt="Icono de Nest">Nest</div>
   <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">Descargar</a>
 </nav>
 <header>
