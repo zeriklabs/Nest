@@ -74,6 +74,12 @@
   .card h3 { margin: 12px 0 6px; font-size: 1.15rem; }
   .card p { color: var(--on-surface-variant); font-size: .98rem; }
 
+  .gallery { display: flex; gap: 22px; overflow-x: auto; padding: 12px 4px 24px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .shot { flex: 0 0 230px; scroll-snap-align: start; text-align: center; }
+  .shot img { width: 100%; border-radius: 24px; border: 6px solid #1b1b1f; box-shadow: 0 10px 24px rgba(27,27,31,.18); display: block; }
+  .shot p { margin-top: 12px; font-weight: 600; font-size: .98rem; }
+  .shot span { color: var(--on-surface-variant); font-size: .88rem; }
+
   .why { margin-top: 72px; }
   .why ul { list-style: none; max-width: 680px; margin: 28px auto 0; }
   .why li { background: var(--surface); border-radius: 16px; padding: 16px 22px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(27,27,31,.05); }
@@ -150,6 +156,33 @@
       <div class="icon">📴</div>
       <h3>Modo offline</h3>
       <p>Sigue trabajando sin conexión; tus cambios se sincronizarán automáticamente al volver a internet.</p>
+    </div>
+  </div>
+
+  <div class="screenshots">
+    <h2>Mira Nest por dentro</h2>
+    <p class="lead">Tu día, tus tareas y tus grupos, siempre a la mano. Desliza para ver más.</p>
+    <div class="gallery">
+      <div class="shot">
+        <img src="screenshots/captura-5.jpg" alt="Pantalla de inicio de Nest con recordatorios y notas recientes" loading="lazy">
+        <p>Inicio</p><span>Tu día en un vistazo</span>
+      </div>
+      <div class="shot">
+        <img src="screenshots/captura-2.jpg" alt="Horario semanal de Nest con las materias de la semana" loading="lazy">
+        <p>Horario semanal</p><span>Todas tus clases ordenadas</span>
+      </div>
+      <div class="shot">
+        <img src="screenshots/captura-1.jpg" alt="Lista de recordatorios de Nest con fechas y prioridades" loading="lazy">
+        <p>Recordatorios</p><span>Que nada se te pase</span>
+      </div>
+      <div class="shot">
+        <img src="screenshots/captura-4.jpg" alt="Notas rápidas de Nest en tarjetas de colores" loading="lazy">
+        <p>Notas rápidas</p><span>Ideas en tarjetas de colores</span>
+      </div>
+      <div class="shot">
+        <img src="screenshots/captura-3.jpg" alt="Grupos de Nest con códigos de invitación" loading="lazy">
+        <p>Grupos</p><span>Organízate en equipo</span>
+      </div>
     </div>
   </div>
 
