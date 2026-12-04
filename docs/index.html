@@ -1,1037 +1,3391 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nest — Tu estudio, en sintonía (Windows y Android)</title>
-<link rel="icon" type="image/png" href="icon.png">
-<meta name="description" content="Nest es tu espacio personal de estudio en Windows 11 y Android. Horario inteligente, calendario multi-día, recordatorios con lenguaje natural, notas flotantes y grupos en tiempo real.">
-<meta name="theme-color" content="#202020">
-<meta property="og:title" content="Nest — Tu estudio, en sintonía">
-<meta property="og:description" content="Diseño nativo WinUI 3 en Windows y Material 3 en Android. Horario, tareas, notas rápidas y grupos sincronizados en tiempo real.">
-<meta property="og:image" content="screenshots/captura-5.jpg">
-<style>
-  :root {
-    /* WinUI 3 / Fluent 2 — Light Theme */
-    --primary: #0067c0;
-    --primary-hover: #005a9e;
-    --primary-light: rgba(0, 103, 192, 0.11);
-    --primary-container: rgba(0, 103, 192, 0.2);
-    --on-primary: #ffffff;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nest — Tu estudio, en sintonía</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="description"
+    content="Nest es tu espacio personal en Android donde tus deberes se ordenan y tus proyectos toman vuelo. Material 3, widgets, calendario multi-día, alarma urgente, horario, notas y grupos.">
+  <meta name="theme-color" content="#4355B9">
+  <meta property="og:title" content="Nest — Tu estudio, en sintonía">
+  <meta property="og:description"
+    content="Horario inteligente, calendario multi-día, widgets, alarma urgente, notas y grupos en Material 3 para Android.">
+  <meta property="og:image" content="screenshots/captura-5.jpg">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var t = localStorage.getItem('nest-theme');
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        root.setAttribute('data-theme', t);
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Material 3 claro — colors.xml de Nest Android */
+    :root {
+      --md-primary: #4355B9;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #DEE0FF;
+      --md-on-primary-container: #00105C;
+      --md-secondary-container: #E0E1F9;
+      --md-on-secondary-container: #181A2C;
+      --md-tertiary: #00695C;
+      --md-on-tertiary: #FFFFFF;
+      --md-tertiary-container: #A7F2E5;
+      --md-on-tertiary-container: #00201A;
+      --md-error: #BA1A1A;
+      --md-error-container: #FFDAD6;
+      --md-on-error-container: #410002;
+      --md-surface: #F5F5F5;
+      --md-surface-lowest: #FFFFFF;
+      --md-surface-low: #FAFAFA;
+      --md-surface-high: #EEEEEE;
+      --md-surface-highest: #E0E0E0;
+      --md-on-surface: #1B1B1F;
+      --md-on-surface-variant: #45464F;
+      --md-outline: #757680;
+      --md-outline-variant: rgba(117, 118, 128, 0.24);
 
-    --success: #0f7b0f;
-    --success-light: rgba(15, 123, 15, 0.12);
-    --danger: #c42b1c;
-    --danger-light: rgba(196, 43, 28, 0.12);
-    --warning: #9d5d00;
-    --warning-light: rgba(157, 93, 0, 0.12);
+      --note-pink: #FFCDD2;
+      --note-yellow: #FFF9C4;
+      --note-green: #C8E6C9;
+      --note-blue: #BBDEFB;
+      --note-ink: #1B1B1F;
 
-    --bg-app: #f3f3f3;
-    --bg-layer: #f9f9f9;
-    --bg-surface: rgba(255, 255, 255, 0.78);
-    --bg-surface-solid: #ffffff;
-    --bg-surface-variant: rgba(0, 0, 0, 0.038);
-    --bg-control: rgba(255, 255, 255, 0.75);
-    --bg-hover: rgba(0, 0, 0, 0.045);
+      --band: #141418;
+      --shadow-float: 0 14px 28px -10px rgba(0, 0, 0, 0.22);
+      --ease: cubic-bezier(.2, 0, 0, 1);
+      --wrap: 1140px;
+      --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, Roboto, sans-serif;
+    }
 
-    --text-main: rgba(0, 0, 0, 0.9);
-    --text-muted: rgba(0, 0, 0, 0.62);
-    --text-subtle: rgba(0, 0, 0, 0.45);
+    /* Material 3 oscuro — colors.xml de Nest Android */
+    [data-theme="dark"] {
+      --md-primary: #BAC3FF;
+      --md-on-primary: #08218A;
+      --md-primary-container: #293CA0;
+      --md-on-primary-container: #DEE0FF;
+      --md-secondary-container: #434659;
+      --md-on-secondary-container: #E0E1F9;
+      --md-tertiary: #80CBC4;
+      --md-on-tertiary: #003731;
+      --md-tertiary-container: #005047;
+      --md-on-tertiary-container: #A7F2E5;
+      --md-error: #FFB4AB;
+      --md-error-container: #93000A;
+      --md-on-error-container: #FFDAD6;
+      --md-surface: #121212;
+      --md-surface-lowest: #1D1D22;
+      --md-surface-low: #19191E;
+      --md-surface-high: #23232A;
+      --md-surface-highest: #2E2E37;
+      --md-on-surface: #F4F4F8;
+      --md-on-surface-variant: #C6C5D0;
+      --md-outline: #90909A;
+      --md-outline-variant: rgba(144, 144, 154, 0.24);
+      --band: #0A0A0D;
+      --shadow-float: 0 14px 28px -10px rgba(0, 0, 0, 0.6);
+    }
 
-    --border-light: rgba(0, 0, 0, 0.075);
-    --border-strong: rgba(0, 0, 0, 0.14);
-    --mica-glow-1: rgba(0, 103, 192, 0.12);
-    --mica-glow-2: rgba(107, 79, 187, 0.10);
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.09);
-    --shadow-window: 0 32px 72px rgba(0, 0, 0, 0.18), 0 2px 18px rgba(0, 0, 0, 0.09);
+    html {
+      scroll-behavior: smooth;
+    }
 
-    --radius-sm: 6px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
-    --radius-xl: 16px;
-    --wrap: 1160px;
-    --font: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    --mono: "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
-  }
+    body {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--md-on-surface);
+      background: var(--md-surface);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .25s ease, color .25s ease;
+    }
 
-  /* Windows 11 Dark Mica */
-  [data-theme="dark"] {
-    --primary: #4cc2ff;
-    --primary-hover: #6bcbff;
-    --primary-light: rgba(76, 194, 255, 0.16);
-    --primary-container: rgba(76, 194, 255, 0.25);
-    --on-primary: #06141f;
+    img {
+      display: block;
+      max-width: 100%;
+    }
 
-    --success: #6ccb5f;
-    --success-light: rgba(108, 203, 95, 0.15);
-    --danger: #ff99a4;
-    --danger-light: rgba(255, 153, 164, 0.15);
-    --warning: #fce100;
-    --warning-light: rgba(252, 225, 0, 0.14);
+    a {
+      color: inherit;
+    }
 
-    --bg-app: #202020;
-    --bg-layer: #272727;
-    --bg-surface: rgba(43, 43, 43, 0.72);
-    --bg-surface-solid: #2b2b2b;
-    --bg-surface-variant: rgba(255, 255, 255, 0.055);
-    --bg-control: rgba(255, 255, 255, 0.065);
-    --bg-hover: rgba(255, 255, 255, 0.085);
+    button {
+      font: inherit;
+      color: inherit;
+    }
 
-    --text-main: rgba(255, 255, 255, 0.94);
-    --text-muted: rgba(255, 255, 255, 0.7);
-    --text-subtle: rgba(255, 255, 255, 0.48);
+    :focus-visible {
+      outline: 3px solid var(--md-primary);
+      outline-offset: 3px;
+      border-radius: 12px;
+    }
 
-    --border-light: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.15);
-    --mica-glow-1: rgba(76, 194, 255, 0.16);
-    --mica-glow-2: rgba(124, 92, 255, 0.16);
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
-    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
-    --shadow-window: 0 36px 84px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  }
+    .wrap {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-  [data-theme="oled"] {
-    --primary: #4cc2ff;
-    --primary-hover: #6bcbff;
-    --primary-light: rgba(76, 194, 255, 0.16);
-    --primary-container: rgba(76, 194, 255, 0.25);
-    --on-primary: #000000;
-    --success: #6ccb5f;
-    --success-light: rgba(108, 203, 95, 0.15);
-    --danger: #ff99a4;
-    --danger-light: rgba(255, 153, 164, 0.15);
-    --bg-app: #000000;
-    --bg-layer: #0b0b0c;
-    --bg-surface: rgba(18, 18, 20, 0.85);
-    --bg-surface-solid: #121214;
-    --bg-surface-variant: rgba(255, 255, 255, 0.05);
-    --bg-control: rgba(255, 255, 255, 0.06);
-    --bg-hover: rgba(255, 255, 255, 0.09);
-    --text-main: #ffffff;
-    --text-muted: rgba(255, 255, 255, 0.68);
-    --text-subtle: rgba(255, 255, 255, 0.46);
-    --border-light: rgba(255, 255, 255, 0.09);
-    --border-strong: rgba(255, 255, 255, 0.16);
-    --mica-glow-1: rgba(76, 194, 255, 0.13);
-    --mica-glow-2: rgba(124, 92, 255, 0.12);
-    --shadow-window: 0 36px 84px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.12);
-  }
+    section[id] {
+      scroll-margin-top: 80px;
+    }
 
-  [data-theme="midnight"] {
-    --primary: #7aa2f7;
-    --primary-hover: #8fb2ff;
-    --primary-light: rgba(122, 162, 247, 0.16);
-    --primary-container: rgba(122, 162, 247, 0.25);
-    --on-primary: #0b1020;
-    --success: #73daca;
-    --success-light: rgba(115, 218, 202, 0.15);
-    --danger: #f7768e;
-    --danger-light: rgba(247, 118, 142, 0.16);
-    --bg-app: #0f1424;
-    --bg-layer: #151c31;
-    --bg-surface: rgba(24, 32, 56, 0.78);
-    --bg-surface-solid: #182038;
-    --bg-surface-variant: rgba(255, 255, 255, 0.055);
-    --bg-control: rgba(255, 255, 255, 0.07);
-    --bg-hover: rgba(255, 255, 255, 0.1);
-    --text-main: #edf2ff;
-    --text-muted: rgba(226, 234, 255, 0.72);
-    --text-subtle: rgba(226, 234, 255, 0.5);
-    --border-light: rgba(162, 188, 255, 0.12);
-    --border-strong: rgba(162, 188, 255, 0.2);
-    --mica-glow-1: rgba(122, 162, 247, 0.2);
-    --mica-glow-2: rgba(187, 154, 247, 0.16);
-  }
+    .ic {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
 
-  [data-theme="forest"] {
-    --primary: #5cd69a;
-    --primary-hover: #73e0ab;
-    --primary-light: rgba(92, 214, 154, 0.16);
-    --primary-container: rgba(92, 214, 154, 0.24);
-    --on-primary: #071b12;
-    --success: #5cd69a;
-    --success-light: rgba(92, 214, 154, 0.16);
-    --danger: #ff99a4;
-    --danger-light: rgba(255, 153, 164, 0.16);
-    --bg-app: #111b17;
-    --bg-layer: #16241e;
-    --bg-surface: rgba(26, 40, 34, 0.78);
-    --bg-surface-solid: #1a2822;
-    --bg-surface-variant: rgba(255, 255, 255, 0.055);
-    --bg-control: rgba(255, 255, 255, 0.07);
-    --bg-hover: rgba(255, 255, 255, 0.1);
-    --text-main: #ecfaf3;
-    --text-muted: rgba(222, 245, 234, 0.72);
-    --text-subtle: rgba(222, 245, 234, 0.5);
-    --border-light: rgba(145, 224, 186, 0.12);
-    --border-strong: rgba(145, 224, 186, 0.22);
-    --mica-glow-1: rgba(92, 214, 154, 0.18);
-    --mica-glow-2: rgba(56, 189, 248, 0.12);
-  }
+    /* Capa de estado M3 */
+    .state {
+      cursor: pointer;
+      transition: box-shadow .15s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+    }
 
-  [data-theme="sepia"] {
-    --primary: #9c5b22;
-    --primary-hover: #834b1b;
-    --primary-light: rgba(156, 91, 34, 0.12);
-    --primary-container: rgba(156, 91, 34, 0.2);
-    --on-primary: #ffffff;
-    --success: #2f6f3e;
-    --success-light: rgba(47, 111, 62, 0.12);
-    --danger: #b83227;
-    --danger-light: rgba(184, 50, 39, 0.12);
-    --bg-app: #f4ecd8;
-    --bg-layer: #efe5cd;
-    --bg-surface: rgba(252, 248, 238, 0.84);
-    --bg-surface-solid: #fcf8ee;
-    --bg-surface-variant: rgba(92, 68, 38, 0.06);
-    --bg-control: rgba(255, 252, 245, 0.8);
-    --bg-hover: rgba(92, 68, 38, 0.08);
-    --text-main: #312518;
-    --text-muted: #65523d;
-    --text-subtle: #8a755c;
-    --border-light: rgba(92, 68, 38, 0.12);
-    --border-strong: rgba(92, 68, 38, 0.22);
-    --mica-glow-1: rgba(156, 91, 34, 0.12);
-    --mica-glow-2: rgba(196, 146, 68, 0.12);
-  }
+    .state:hover {
+      box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 8%, transparent);
+    }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--font);
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--text-main);
-    background-color: var(--bg-app);
-    background-image:
-      radial-gradient(900px 540px at 12% -6%, var(--mica-glow-1), transparent 62%),
-      radial-gradient(860px 520px at 88% 4%, var(--mica-glow-2), transparent 60%);
-    background-attachment: fixed;
-    -webkit-font-smoothing: antialiased;
-    transition: background-color 0.22s ease, color 0.22s ease;
-  }
+    .state:active {
+      box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 12%, transparent);
+    }
 
-  img { display: block; max-width: 100%; }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: var(--radius-sm); }
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
-  section[id] { scroll-margin-top: 76px; }
-  .ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    /* Botones */
+    .m3-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 48px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: .94rem;
+      text-decoration: none;
+    }
 
-  /* WinUI 3 Cards & Controls */
-  .card {
-    background: var(--bg-surface);
-    backdrop-filter: blur(22px) saturate(1.3);
-    -webkit-backdrop-filter: blur(22px) saturate(1.3);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-sm);
-    transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.22s ease;
-  }
-  .card:hover { border-color: var(--border-strong); }
+    .m3-btn .ic {
+      width: 18px;
+      height: 18px;
+    }
 
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-    font: inherit; font-weight: 600; font-size: 0.92rem;
-    text-decoration: none; border-radius: var(--radius-md); cursor: pointer;
-    padding: 10px 18px; border: 1px solid transparent;
-    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
-  }
-  .btn:active { transform: scale(0.985); }
-  .btn-primary {
-    background: var(--primary); color: var(--on-primary);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  }
-  .btn-primary:hover { background: var(--primary-hover); }
-  .btn-secondary {
-    background: var(--bg-control); color: var(--text-main);
-    border-color: var(--border-light);
-    border-bottom-color: var(--border-strong);
-  }
-  .btn-secondary:hover { background: var(--bg-hover); border-color: var(--border-strong); }
-  .btn-lg { padding: 13px 22px; font-size: 0.98rem; border-radius: var(--radius-lg); }
+    .m3-filled {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+    }
 
-  .kbd {
-    display: inline-flex; align-items: center; justify-content: center;
-    font-family: var(--mono); font-size: 0.74rem; font-weight: 600;
-    padding: 2px 7px; border-radius: 5px;
-    background: var(--bg-control); color: var(--text-main);
-    border: 1px solid var(--border-strong);
-    box-shadow: inset 0 -1px 0 var(--border-strong);
-  }
+    .m3-tonal {
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
 
-  /* Acrylic Sticky Navbar */
-  .nav {
-    position: sticky; top: 0; z-index: 60;
-    background: var(--bg-surface);
-    backdrop-filter: blur(24px) saturate(1.4);
-    -webkit-backdrop-filter: blur(24px) saturate(1.4);
-    border-bottom: 1px solid var(--border-light);
-  }
-  .nav-inner { display: flex; align-items: center; gap: 18px; height: 60px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.08rem; letter-spacing: -0.015em; text-decoration: none; }
-  .brand img { width: 30px; height: 30px; border-radius: 7px; }
-  .brand-pill {
-    font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-    background: var(--primary-light); color: var(--primary);
-  }
-  .nav-links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
-  .nav-link {
-    color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.88rem;
-    padding: 6px 12px; border-radius: var(--radius-md); transition: background-color 0.14s ease, color 0.14s ease;
-  }
-  .nav-link:hover { background: var(--bg-hover); color: var(--text-main); }
-  .theme-cycle {
-    width: 34px; height: 34px; padding: 0; border-radius: var(--radius-md);
-    background: var(--bg-control); border: 1px solid var(--border-light); color: var(--text-main);
-    display: grid; place-items: center; cursor: pointer;
-  }
-  .theme-cycle:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .m3-outlined {
+      background: transparent;
+      border: 1.5px solid currentColor;
+    }
 
-  /* Hero */
-  .hero { padding: 56px 0 72px; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 44px; align-items: center; }
-  .version-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
-    background: var(--primary-light); color: var(--primary);
-    border: 1px solid var(--primary-container);
-  }
-  .pill-neutral {
-    background: var(--bg-surface-variant); color: var(--text-muted); border-color: var(--border-light);
-  }
-  .hero-title {
-    font-size: clamp(2.5rem, 5.2vw, 3.85rem);
-    line-height: 1.06; letter-spacing: -0.03em; font-weight: 700;
-  }
-  .hero-title span { color: var(--primary); }
-  .hero-sub { margin-top: 16px; color: var(--text-muted); font-size: 1.05rem; max-width: 48ch; }
-  .hero-actions { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .hero-meta {
-    margin-top: 16px; display: flex; flex-wrap: wrap; gap: 14px;
-    font-size: 0.8rem; color: var(--text-subtle);
-  }
-  .hero-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .m3-sm {
+      height: 36px;
+      padding: 0 16px;
+      font-size: .84rem;
+    }
 
-  /* Windows 11 App Window Mockup */
-  .win-stage { position: relative; padding: 14px 0 26px; }
-  .win-frame {
-    background: var(--bg-layer);
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
-    box-shadow: var(--shadow-window);
-    overflow: hidden;
-  }
-  .win-titlebar {
-    height: 36px; padding: 0 12px;
-    display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 1px solid var(--border-light);
-    background: var(--bg-surface);
-  }
-  .win-title { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; font-weight: 600; color: var(--text-muted); }
-  .win-title img { width: 16px; height: 16px; border-radius: 4px; }
-  .win-status-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 0.7rem; font-weight: 600; color: var(--success);
-    background: var(--success-light); padding: 2px 9px; border-radius: 999px;
-  }
-  .win-controls { display: flex; gap: 14px; color: var(--text-subtle); font-size: 0.72rem; }
-  .win-body { display: grid; grid-template-columns: 146px minmax(0, 1fr); min-height: 340px; }
-  .win-sidebar {
-    padding: 12px 8px; border-right: 1px solid var(--border-light);
-    display: flex; flex-direction: column; gap: 3px; background: var(--bg-surface-variant);
-  }
-  .win-nav-item {
-    position: relative; display: flex; align-items: center; gap: 8px;
-    padding: 7px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 500; color: var(--text-muted);
-  }
-  .win-nav-item.active { background: var(--bg-hover); color: var(--text-main); font-weight: 600; }
-  .win-nav-item.active::before {
-    content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 3px;
-    border-radius: 99px; background: var(--primary);
-  }
-  .win-main { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-  .win-greet { display: flex; justify-content: space-between; align-items: center; }
-  .win-greet strong { font-size: 0.96rem; }
-  .win-greet small { color: var(--text-subtle); font-size: 0.74rem; }
-  .win-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .mini-card {
-    background: var(--bg-surface); border: 1px solid var(--border-light);
-    border-radius: 8px; padding: 11px 12px;
-  }
-  .mini-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-subtle); }
-  .mini-title { font-size: 0.86rem; font-weight: 700; margin-top: 3px; }
-  .mini-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
-  .mini-bar { height: 4px; border-radius: 99px; background: var(--bg-surface-variant); margin-top: 8px; overflow: hidden; }
-  .mini-bar > i { display: block; width: 62%; height: 100%; background: var(--primary); border-radius: 99px; }
+    .m3-lg {
+      height: 56px;
+      padding: 0 28px;
+      font-size: 1rem;
+    }
 
-  /* Floating Quick Note / Quick Reminder preview */
-  .float-card {
-    position: absolute; right: -10px; bottom: 0; width: 256px;
-    background: var(--bg-surface-solid); border: 1px solid var(--border-strong);
-    border-radius: 10px; padding: 12px 14px; box-shadow: var(--shadow-md);
-  }
-  .float-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 0.74rem; font-weight: 700; }
-  .float-input {
-    font-size: 0.78rem; color: var(--text-main); background: var(--bg-surface-variant);
-    border: 1px solid var(--border-light); border-radius: 6px; padding: 6px 8px;
-  }
-  .float-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-  .chip {
-    font-size: 0.68rem; font-weight: 600; padding: 2px 7px; border-radius: 999px;
-    background: var(--primary-light); color: var(--primary);
-  }
-  .chip-danger { background: var(--danger-light); color: var(--danger); }
-  .chip-success { background: var(--success-light); color: var(--success); }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-lowest);
+      color: var(--md-on-surface);
+      display: grid;
+      place-items: center;
+    }
 
-  /* Sections & Bento */
-  .section { padding: 76px 0; }
-  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
-  .h2 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; }
-  .sec-sub { color: var(--text-muted); max-width: 52ch; font-size: 0.98rem; }
+    .icon-btn:disabled {
+      opacity: .3;
+      cursor: default;
+      box-shadow: none;
+    }
 
-  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
-  .tile { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
-  .tile-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .tile-ic {
-    width: 36px; height: 36px; border-radius: 9px;
-    background: var(--primary-light); color: var(--primary);
-    display: grid; place-items: center;
-  }
-  .tile h3 { font-size: 1.14rem; font-weight: 700; letter-spacing: -0.01em; }
-  .tile p { font-size: 0.9rem; color: var(--text-muted); margin-top: 5px; }
+    /* Barra superior */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--md-surface) 84%, transparent);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border-bottom: 1px solid var(--md-outline-variant);
+    }
 
-  .span-7 { grid-column: span 7; }
-  .span-5 { grid-column: span 5; }
-  .span-6 { grid-column: span 6; }
-  .span-4 { grid-column: span 4; }
-  .span-8 { grid-column: span 8; }
-  .span-12 { grid-column: span 12; }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 68px;
+    }
 
-  /* Interactive NLP Demo (Alt+M) */
-  .nlp-box {
-    background: var(--bg-surface-variant); border: 1px solid var(--border-light);
-    border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
-  }
-  .nlp-input {
-    width: 100%; font: inherit; font-size: 0.9rem; padding: 9px 12px;
-    border-radius: 7px; border: 1px solid var(--border-strong);
-    background: var(--bg-surface-solid); color: var(--text-main);
-  }
-  .nlp-input:focus { outline: none; border-color: var(--primary); }
-  .nlp-out { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
 
-  /* Calendar Multi-day Span Preview (Android 1.5.2 parity) */
-  .cal-demo {
-    background: var(--bg-surface-variant); border: 1px solid var(--border-light);
-    border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
-  }
-  .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--text-subtle); }
-  .cal-lane { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; align-items: center; }
-  .bar-multi {
-    grid-column: 1 / span 4; height: 22px; border-radius: 5px; padding: 0 8px;
-    background: var(--primary); color: var(--on-primary);
-    font-size: 0.72rem; font-weight: 700; display: flex; align-items: center;
-  }
-  .bar-allday {
-    grid-column: 5 / span 2; height: 22px; border-radius: 5px; padding: 0 8px;
-    background: #2e7d32; color: #ffffff;
-    font-size: 0.72rem; font-weight: 700; display: flex; align-items: center;
-  }
-  .bar-timed {
-    grid-column: 2 / span 3; height: 22px; border-radius: 5px; padding: 0 8px;
-    background: var(--success-light); color: var(--text-main);
-    border-left: 3px solid var(--success);
-    font-size: 0.72rem; font-weight: 600; display: flex; align-items: center;
-  }
-  .bar-urgent {
-    grid-column: 5 / span 3; height: 22px; border-radius: 5px; padding: 0 8px;
-    background: var(--danger-light); color: var(--text-main);
-    border-left: 3px solid var(--danger);
-    font-size: 0.72rem; font-weight: 600; display: flex; align-items: center;
-  }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+    }
 
-  /* Interactive Theme & Accent Live Customizer */
-  .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .theme-btn {
-    padding: 8px 10px; border-radius: 8px; font: inherit; font-size: 0.78rem; font-weight: 600;
-    background: var(--bg-control); color: var(--text-main);
-    border: 1px solid var(--border-light); cursor: pointer;
-    display: flex; align-items: center; gap: 7px;
-  }
-  .theme-btn.active { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
-  .swatch-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.4); flex: none; }
-  .accent-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .accent-btn {
-    width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bg-surface-solid);
-    cursor: pointer; transition: transform 0.14s ease; box-shadow: 0 0 0 1px var(--border-strong);
-  }
-  .accent-btn:hover { transform: scale(1.12); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
 
-  /* Sync & Offline Flow (PC -> Phone -> Calendar) */
-  .sync-flow {
-    display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center;
-    background: var(--bg-surface-variant); border: 1px solid var(--border-light);
-    border-radius: 10px; padding: 14px;
-  }
-  .flow-node { text-align: center; }
-  .flow-node strong { display: block; font-size: 0.82rem; margin-top: 4px; }
-  .flow-node small { font-size: 0.72rem; color: var(--text-subtle); }
-  .flow-arrow { color: var(--primary); font-weight: 700; }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: var(--md-on-surface-variant);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .9rem;
+    }
 
-  /* Interactive Offline Switch */
-  .net-demo {
-    display: flex; align-items: center; gap: 14px;
-    background: var(--bg-surface-variant); border: 1px solid var(--border-light);
-    border-radius: 10px; padding: 12px 14px;
-  }
-  .switch {
-    flex: none; position: relative; width: 46px; height: 24px; border-radius: 999px;
-    border: 1px solid var(--border-strong); background: var(--bg-control); cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-  }
-  .knob {
-    position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
-    background: var(--text-muted); transition: transform 0.2s ease, background-color 0.2s ease;
-  }
-  .switch[aria-checked="true"] { background: var(--primary); border-color: var(--primary); }
-  .switch[aria-checked="true"] .knob { transform: translateX(22px); background: var(--on-primary); }
-  .net-status { font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
-  .net-status strong { color: var(--text-main); }
+    .nav-links .m3-btn {
+      margin-left: 6px;
+    }
 
-  /* Schedule Mini Grid */
-  .sched-grid {
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
-    background: var(--bg-surface-variant); border: 1px solid var(--border-light);
-    border-radius: 10px; padding: 12px; font-size: 0.72rem;
-  }
-  .sched-col { display: flex; flex-direction: column; gap: 5px; }
-  .sched-day { text-align: center; font-weight: 700; color: var(--text-subtle); margin-bottom: 2px; }
-  .s-blk { padding: 6px 7px; border-radius: 6px; border-left: 3px solid var(--primary); background: var(--bg-surface-solid); }
-  .s-blk strong { display: block; font-size: 0.74rem; }
-  .s-blk small { color: var(--text-subtle); font-size: 0.66rem; }
-  .s-blk.cancelled { opacity: 0.5; border-left-style: dashed; text-decoration: line-through; }
+    .theme-btn .i-sun {
+      display: none;
+    }
 
-  /* Gallery */
-  .gallery-wrap { position: relative; }
-  .gallery {
-    display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
-    padding: 4px 2px 14px; scrollbar-width: thin;
-  }
-  .shot { flex: 0 0 230px; scroll-snap-align: start; }
-  .shot-frame {
-    padding: 8px; border-radius: 24px;
-    background: var(--bg-surface); border: 1px solid var(--border-light);
-  }
-  .shot-frame img { width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; border-radius: 17px; }
-  .shot figcaption { margin-top: 10px; }
-  .shot strong { display: block; font-size: 0.92rem; }
-  .shot span { font-size: 0.8rem; color: var(--text-subtle); }
+    [data-theme="dark"] .theme-btn .i-sun {
+      display: block;
+    }
 
-  /* Download CTA */
-  .cta-card {
-    padding: 40px 36px;
-    background: linear-gradient(135deg, var(--primary-light), var(--bg-surface));
-    border: 1px solid var(--primary-container);
-    display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
-  }
-  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    [data-theme="dark"] .theme-btn .i-moon {
+      display: none;
+    }
 
-  /* Footer */
-  .footer { border-top: 1px solid var(--border-light); padding: 32px 0 44px; margin-top: 40px; }
-  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; font-size: 0.85rem; color: var(--text-muted); }
-  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
-  .foot-links a { color: var(--primary); text-decoration: none; font-weight: 600; }
-  .foot-links a:hover { text-decoration: underline; }
+    /* Hero */
+    .hero {
+      padding: 28px 0 24px;
+    }
 
-  @media (max-width: 960px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .span-7, .span-5, .span-6, .span-4, .span-8 { grid-column: span 12; }
-    .float-card { position: static; width: 100%; margin-top: 12px; }
-  }
-  @media (max-width: 640px) {
-    .nav-link { display: none; }
-    .win-body { grid-template-columns: 1fr; }
-    .win-sidebar { display: none; }
-    .win-cards { grid-template-columns: 1fr; }
-    .sync-flow { grid-template-columns: 1fr; }
-    .flow-arrow { transform: rotate(90deg); text-align: center; }
-    .cta-card { padding: 28px 22px; }
-  }
-</style>
+    .hero-shell {
+      position: relative;
+      overflow: hidden;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-radius: 40px;
+      padding: 56px 56px 48px;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .flight {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: .5;
+    }
+
+    .trail-reveal {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw 3.2s cubic-bezier(.45, 0, .25, 1) .9s forwards;
+    }
+
+    .bird {
+      opacity: 0;
+      animation: appear .3s ease .9s forwards;
+    }
+
+    .wing {
+      transform-origin: 0 0;
+      animation: flap .42s ease-in-out .9s 7 alternate;
+    }
+
+    @keyframes draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes appear {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes flap {
+      to {
+        transform: scaleY(.35);
+      }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .version-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 14px 0 12px;
+      border-radius: 999px;
+      background: var(--md-surface-lowest);
+      color: var(--md-on-surface);
+      font-weight: 700;
+      font-size: .84rem;
+      margin-bottom: 24px;
+    }
+
+    .version-chip .ic {
+      width: 18px;
+      height: 18px;
+      color: var(--md-primary);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.9rem, 6.4vw, 5rem);
+      line-height: .94;
+      letter-spacing: -.045em;
+      font-weight: 800;
+    }
+
+    .tagline {
+      margin-top: 22px;
+      font-size: clamp(1.12rem, 1.8vw, 1.3rem);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .hero-sub {
+      margin-top: 8px;
+      max-width: 44ch;
+      opacity: .84;
+    }
+
+    .hero-actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+    }
+
+    .play-badge {
+      display: inline-block;
+      margin-left: -9px;
+      transition: transform .15s ease;
+    }
+
+    .play-badge:hover {
+      transform: translateY(-2px);
+    }
+
+    .play-badge img {
+      height: 62px;
+      width: auto;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 560px;
+      margin: 0 auto;
+    }
+
+    .phone {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      translate: -50% -50%;
+      width: 256px;
+      padding: 9px;
+      border-radius: 42px;
+      background: #141418;
+      box-shadow: 0 32px 60px -18px rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .1);
+    }
+
+    .phone img {
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 33px;
+      background: #fff;
+    }
+
+    .float {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px 12px 12px;
+      border-radius: 20px;
+      font-size: .84rem;
+      line-height: 1.3;
+      box-shadow: var(--shadow-float);
+    }
+
+    .float strong {
+      display: block;
+      font-weight: 700;
+    }
+
+    .float small {
+      display: block;
+      font-size: .76rem;
+      opacity: .8;
+      margin-top: 1px;
+    }
+
+    .fl-1 {
+      top: 54px;
+      left: -18px;
+      rotate: -4deg;
+      background: var(--md-error-container);
+      color: var(--md-on-error-container);
+    }
+
+    .fl-1 .dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--md-error);
+      color: var(--md-error-container);
+    }
+
+    .fl-1 .dot .ic {
+      width: 16px;
+      height: 16px;
+    }
+
+    .fl-2 {
+      bottom: 56px;
+      right: -18px;
+      rotate: 3deg;
+      background: var(--md-tertiary-container);
+      color: var(--md-on-tertiary-container);
+    }
+
+    .avatars {
+      display: flex;
+      padding-left: 8px;
+    }
+
+    .av {
+      width: 30px;
+      height: 30px;
+      margin-left: -8px;
+      border-radius: 50%;
+      border: 2px solid var(--av-border, var(--md-tertiary-container));
+      display: grid;
+      place-items: center;
+      font-size: .74rem;
+      font-weight: 800;
+      color: var(--note-ink);
+    }
+
+    .av-1 {
+      background: var(--note-pink);
+    }
+
+    .av-2 {
+      background: var(--note-yellow);
+    }
+
+    .av-3 {
+      background: var(--note-blue);
+    }
+
+    .av-more {
+      background: var(--md-surface-highest);
+      color: var(--md-on-surface-variant);
+    }
+
+    /* Secciones */
+    .section {
+      padding: 88px 0;
+    }
+
+    .sec-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 16px 48px;
+      align-items: end;
+      margin-bottom: 40px;
+    }
+
+    .h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.04;
+      letter-spacing: -.03em;
+      font-weight: 800;
+    }
+
+    .sec-head p {
+      color: var(--md-on-surface-variant);
+      max-width: 48ch;
+      font-size: 1.02rem;
+    }
+
+    /* Bento */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .span-12 {
+      grid-column: span 12;
+    }
+
+    .span-7 {
+      grid-column: span 7;
+    }
+
+    .span-6 {
+      grid-column: span 6;
+    }
+
+    .span-5 {
+      grid-column: span 5;
+    }
+
+    .card {
+      background: var(--md-surface-lowest);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 28px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      transition: background-color .25s ease;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ic-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    .badge {
+      font-size: .76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--md-surface-high);
+      color: var(--md-on-surface-variant);
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      line-height: 1.15;
+      letter-spacing: -.015em;
+      font-weight: 700;
+    }
+
+    .card-copy p {
+      margin-top: 6px;
+      color: var(--md-on-surface-variant);
+      font-size: .94rem;
+      max-width: 54ch;
+    }
+
+    .demo {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 20px;
+      padding: 16px;
+      color: var(--md-on-surface);
+    }
+
+    .demo-hint {
+      font-size: .8rem;
+      color: var(--md-on-surface-variant);
+    }
+
+    .card-tonal,
+    .card-emerald {
+      border-color: transparent;
+    }
+
+    .card-tonal {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    .card-emerald {
+      background: var(--md-tertiary-container);
+      color: var(--md-on-tertiary-container);
+    }
+
+    .card-tonal .card-copy p,
+    .card-emerald .card-copy p {
+      color: inherit;
+      opacity: .85;
+    }
+
+    .card-tonal .ic-box,
+    .card-emerald .ic-box,
+    .card-tonal .badge,
+    .card-emerald .badge {
+      background: var(--md-surface-lowest);
+      color: var(--md-on-surface);
+    }
+
+    .card-tonal .ic-box {
+      color: var(--md-primary);
+    }
+
+    .card-emerald .ic-box {
+      color: var(--md-tertiary);
+    }
+
+    .card-tonal .demo,
+    .card-emerald .demo {
+      background: color-mix(in srgb, var(--md-surface-lowest) 70%, transparent);
+      border-color: transparent;
+    }
+
+    .card-dark {
+      background: #1A1A20;
+      color: #F5F5FA;
+      border-color: rgba(255, 255, 255, .08);
+    }
+
+    [data-theme="dark"] .card-dark {
+      background: #0A0A0D;
+      border-color: rgba(255, 180, 171, .2);
+    }
+
+    .card-dark .card-copy p {
+      color: #C6C5D0;
+    }
+
+    .card-dark .ic-box {
+      background: rgba(255, 180, 171, .16);
+      color: #FFB4AB;
+    }
+
+    .card-dark .badge {
+      background: rgba(255, 255, 255, .1);
+      color: #F5F5FA;
+    }
+
+    /* Chips, etiquetas, checkbox */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fchip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--md-outline) 55%, transparent);
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      font-size: .84rem;
+      font-weight: 600;
+    }
+
+    .fchip .ic {
+      width: 0;
+      height: 16px;
+      stroke-width: 2.6;
+      transition: width .2s var(--ease);
+    }
+
+    .fchip[aria-pressed="true"] {
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+      border-color: transparent;
+      padding-left: 10px;
+    }
+
+    .fchip[aria-pressed="true"] .ic {
+      width: 16px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-size: .72rem;
+      font-weight: 700;
+      background: var(--md-surface-high);
+      color: var(--md-on-surface-variant);
+    }
+
+    .tag-group {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    .tag-urgent {
+      background: var(--md-error-container);
+      color: var(--md-on-error-container);
+    }
+
+    .cbox {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      margin: 2px;
+      border-radius: 4px;
+      border: 2px solid var(--md-on-surface-variant);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      color: var(--md-on-primary);
+      cursor: pointer;
+    }
+
+    .cbox .ic {
+      width: 14px;
+      height: 14px;
+      stroke-width: 3.4;
+      opacity: 0;
+    }
+
+    .cbox[aria-checked="true"] {
+      background: var(--md-primary);
+      border-color: var(--md-primary);
+    }
+
+    .cbox[aria-checked="true"] .ic {
+      opacity: 1;
+    }
+
+    /* Recordatorios */
+    .rem-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 12px;
+    }
+
+    .rem {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 6px 10px 10px;
+      border-radius: 14px;
+    }
+
+    .rem[hidden] {
+      display: none;
+    }
+
+    .rem-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rem-title {
+      font-weight: 650;
+      font-size: .95rem;
+      line-height: 1.25;
+    }
+
+    .rem-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: .8rem;
+      color: var(--md-on-surface-variant);
+    }
+
+    .rem-sub .ic {
+      width: 14px;
+      height: 14px;
+    }
+
+    .rem.is-done .rem-title {
+      text-decoration: line-through;
+      color: var(--md-on-surface-variant);
+    }
+
+    .star {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      display: grid;
+      place-items: center;
+    }
+
+    .star[aria-pressed="true"] {
+      color: #F4B400;
+    }
+
+    .star[aria-pressed="true"] .ic {
+      fill: currentColor;
+    }
+
+    .rem-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding: 8px 6px 0;
+      font-size: .8rem;
+      color: var(--md-on-surface-variant);
+    }
+
+    /* Alarma urgente */
+    .lock {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 26px 20px 20px;
+      border-radius: 22px;
+      background: radial-gradient(120% 80% at 50% 0%, rgba(186, 26, 26, .35), transparent 70%), #141418;
+      border: 1px solid rgba(255, 180, 171, .22);
+    }
+
+    .lock-time {
+      font-family: var(--font-display);
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+
+    .alarm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 26px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: #FFB4AB;
+      color: #690005;
+      font-size: .76rem;
+      font-weight: 800;
+    }
+
+    .alarm-pill i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #BA1A1A;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% {
+        opacity: .25;
+      }
+    }
+
+    .lock strong {
+      font-size: 1.05rem;
+    }
+
+    .lock .lock-sub {
+      font-size: .84rem;
+      color: #C6C5D0;
+    }
+
+    .lock-actions {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .lock-actions .m3-btn {
+      flex: 1;
+      height: 44px;
+      font-size: .86rem;
+    }
+
+    .btn-light {
+      background: #EEEEEE;
+      color: #121212;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #EEEEEE;
+      border: 1px solid rgba(255, 255, 255, .25);
+    }
+
+    .lock-done {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lock-done .done-ic {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #80CBC4;
+      color: #003731;
+    }
+
+    .lock-done .done-ic .ic {
+      width: 28px;
+      height: 28px;
+      stroke-width: 3;
+    }
+
+    .lock-done button {
+      background: none;
+      border: 0;
+      color: #BAC3FF;
+      font-weight: 700;
+      font-size: .86rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .lock-live {
+      display: contents;
+    }
+
+    .lock.is-closed .lock-live {
+      display: none;
+    }
+
+    .lock.is-closed .lock-done {
+      display: flex;
+    }
+
+    /* Horario (fiel a ScheduleFragment.java: columna de horas + bloques proporcionales) */
+    .sched-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sched-frame {
+      flex: 1;
+      background: var(--md-surface-lowest);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 16px;
+      padding: 10px 10px 12px 6px;
+      overflow: hidden;
+    }
+
+    .sched {
+      display: grid;
+      grid-template-columns: 40px repeat(5, minmax(0, 1fr));
+      grid-template-rows: 26px repeat(7, 30px);
+      gap: 3px 4px;
+      position: relative;
+    }
+
+    .sched-d {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--md-on-surface-variant);
+      border-bottom: 1px solid var(--md-outline-variant);
+    }
+
+    .sched-d.is-today {
+      color: var(--md-primary);
+    }
+
+    .sched-hr {
+      grid-column: 1;
+      font-size: .64rem;
+      font-weight: 600;
+      color: var(--md-on-surface-variant);
+      opacity: .72;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding-right: 6px;
+      padding-top: 1px;
+      line-height: 1;
+    }
+
+    .sched-line {
+      grid-column: 2 / -1;
+      border-top: 1px dashed var(--md-outline-variant);
+      opacity: .55;
+      pointer-events: none;
+    }
+
+    .s-blk {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 5px;
+      border: 0;
+      border-radius: 9px;
+      text-align: center;
+      line-height: 1.15;
+      color: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, .14);
+      cursor: pointer;
+      transition: transform .12s ease, opacity .15s ease, background-color .15s ease;
+    }
+
+    .s-blk:hover {
+      transform: translateY(-1px);
+    }
+
+    .s-blk strong {
+      font-size: .72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .s-blk small {
+      font-size: .62rem;
+      font-weight: 600;
+      opacity: .9;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .cls-a { background: #3949AB; }
+    .cls-b { background: #00897B; }
+    .cls-c { background: #D81B60; }
+    .cls-d { background: #1E88E5; }
+    .cls-e { background: #F57C00; }
+
+    .s-blk.is-off {
+      background: var(--md-surface-low);
+      color: var(--md-on-surface-variant);
+      outline: 1.5px dashed var(--md-outline);
+      outline-offset: -1.5px;
+      box-shadow: none;
+    }
+
+    .s-blk.is-off strong {
+      text-decoration: line-through;
+    }
+
+    .sched-status {
+      margin-top: 12px;
+      font-size: .82rem;
+      color: var(--md-on-surface-variant);
+      min-height: 1.3em;
+    }
+
+    .sched-status strong {
+      color: var(--md-on-surface);
+    }
+
+    .snackbar {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #2F3036;
+      color: #F1F0F7;
+      font-size: .86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      translate: 0 12px;
+      pointer-events: none;
+      transition: opacity .2s ease, translate .25s var(--ease);
+    }
+
+    .snackbar .ic {
+      width: 18px;
+      height: 18px;
+      color: #80CBC4;
+      stroke-width: 2.6;
+    }
+
+    .snackbar.show {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    /* Calendario (fiel a CalendarAdapter + CalendarEventSpanDecoration) */
+    .cal-box {
+      background: var(--md-surface-lowest);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 16px;
+      padding: 10px 8px 8px;
+      margin-bottom: 12px;
+    }
+
+    .cal-month-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 8px;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--md-on-surface);
+    }
+
+    .cal-month-bar span:last-child {
+      font-size: .68rem;
+      font-weight: 600;
+      color: var(--md-primary);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      text-align: center;
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--md-on-surface-variant);
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--md-outline-variant);
+    }
+
+    .cal-days .sun {
+      color: var(--md-error);
+    }
+
+    .cal-week {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      min-height: 76px;
+      border-bottom: 1px solid var(--md-outline-variant);
+    }
+
+    .cal-week:last-child {
+      border-bottom: 0;
+    }
+
+    .cal-cell {
+      position: relative;
+      padding: 4px 3px 6px;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 9px;
+      transition: background-color .14s ease;
+    }
+
+    .cal-cell:hover {
+      background: var(--md-surface-low);
+    }
+
+    .cal-cell.is-selected {
+      background: color-mix(in srgb, var(--md-primary) 11%, transparent);
+      outline: 1.5px solid var(--md-primary);
+      outline-offset: -1.5px;
+    }
+
+    .cal-cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cal-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--md-on-surface);
+    }
+
+    .cal-num.is-sun {
+      color: var(--md-error);
+    }
+
+    .cal-num.is-today {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+    }
+
+    .cal-extra {
+      font-size: .6rem;
+      font-weight: 700;
+      color: var(--md-on-surface-variant);
+    }
+
+    .cal-dots {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      margin-top: auto;
+    }
+
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+
+    .dot-p { background: var(--md-primary); }
+    .dot-e { background: var(--md-error); }
+    .dot-d { background: var(--md-outline); }
+
+    .cal-overlay {
+      position: absolute;
+      top: 26px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cal-lane {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 2px;
+      padding: 0 2px;
+    }
+
+    .ev {
+      height: 17px;
+      border-radius: 5px;
+      padding: 0 5px;
+      display: flex;
+      align-items: center;
+      font-size: .62rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ev-multi {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+    }
+
+    .ev-allday {
+      background: var(--md-tertiary);
+      color: var(--md-on-tertiary);
+    }
+
+    .ev-timed {
+      background: color-mix(in srgb, var(--md-tertiary) 18%, transparent);
+      color: var(--md-on-surface);
+      border-left: 3px solid var(--md-tertiary);
+      font-weight: 600;
+    }
+
+    .ev-urgent {
+      background: color-mix(in srgb, var(--md-error) 20%, transparent);
+      color: var(--md-on-surface);
+      border-left: 3px solid var(--md-error);
+      font-weight: 600;
+    }
+
+    .recur {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--md-surface-lowest);
+    }
+
+    .recur.is-done .rem-sub {
+      color: var(--md-tertiary);
+    }
+
+    /* Widgets */
+    .home {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-content: center;
+      padding: 16px;
+      border-radius: 20px;
+      background: radial-gradient(90% 90% at 0% 0%, color-mix(in srgb, var(--md-primary) 60%, transparent), transparent 70%), radial-gradient(90% 90% at 100% 100%, color-mix(in srgb, var(--md-tertiary) 55%, transparent), transparent 70%), var(--md-primary);
+      transition: background .3s ease;
+    }
+
+    .w {
+      border-radius: 20px;
+      padding: 13px 15px;
+      background: var(--md-surface-lowest);
+      color: var(--md-on-surface);
+      line-height: 1.3;
+    }
+
+    .w-wide {
+      grid-column: 1 / -1;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    .w-wide strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .w-wide span {
+      font-size: .84rem;
+      opacity: .85;
+    }
+
+    .w small {
+      display: block;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--md-primary);
+    }
+
+    .w-sm strong {
+      display: block;
+      font-size: .95rem;
+      margin-top: 2px;
+    }
+
+    .w-sm span {
+      display: block;
+      font-size: .76rem;
+      color: var(--md-on-surface-variant);
+      margin-top: 1px;
+    }
+
+    .w-bar {
+      height: 5px;
+      border-radius: 99px;
+      background: var(--md-surface-high);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .w-bar i {
+      display: block;
+      width: 62%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--md-primary);
+    }
+
+    /* Grupos */
+    .g-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .g-head .avatars {
+      --av-border: var(--md-surface);
+    }
+
+    .g-name {
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .g-sub {
+      font-size: .78rem;
+      color: var(--md-on-surface-variant);
+    }
+
+    .code {
+      margin-left: auto;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--md-surface-high);
+      color: var(--md-on-surface-variant);
+    }
+
+    .poll-q {
+      margin: 16px 0 6px;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .opt {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 14px;
+      margin-top: 6px;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--md-outline) 45%, transparent);
+      background: var(--md-surface-lowest);
+      font-size: .88rem;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .opt-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--p, 0%);
+      background: var(--md-primary-container);
+      transition: width .45s var(--ease);
+    }
+
+    .opt-label,
+    .opt-pct,
+    .opt .ic {
+      position: relative;
+    }
+
+    .opt-pct {
+      margin-left: auto;
+    }
+
+    .opt .ic {
+      display: none;
+      width: 16px;
+      height: 16px;
+      stroke-width: 3;
+      color: var(--md-primary);
+    }
+
+    .opt[aria-pressed="true"] {
+      border-color: var(--md-primary);
+    }
+
+    .opt[aria-pressed="true"] .ic {
+      display: block;
+    }
+
+    .share {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: auto;
+      padding: 12px 12px 12px 14px;
+      border-radius: 14px;
+      background: var(--md-surface-lowest);
+    }
+
+    .poll {
+      margin-bottom: 14px;
+    }
+
+    .share div {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.3;
+    }
+
+    .share strong {
+      display: block;
+      font-size: .88rem;
+    }
+
+    .share small {
+      font-size: .78rem;
+      color: var(--md-on-surface-variant);
+    }
+
+    /* Notas */
+    .seg {
+      display: flex;
+      border: 1px solid var(--md-outline);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .seg button {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      border: 0;
+      background: transparent;
+      font-size: .85rem;
+      font-weight: 700;
+    }
+
+    .seg button+button {
+      border-left: 1px solid var(--md-outline);
+    }
+
+    .seg button[aria-pressed="true"] {
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
+
+    .seg .ic {
+      display: none;
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.6;
+    }
+
+    .seg button[aria-pressed="true"] .ic {
+      display: block;
+    }
+
+    /* Editor de notas fiel a dialog_add_note.xml */
+    .note-sheet {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      border: 1px solid var(--md-outline-variant);
+      overflow: hidden;
+      background: var(--note-yellow);
+      color: var(--note-ink);
+      transition: background-color .22s ease;
+    }
+
+    .note-sheet.is-default {
+      background: var(--md-surface-lowest);
+      color: var(--md-on-surface);
+    }
+
+    .note-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 4px;
+      font-size: .72rem;
+      font-weight: 700;
+      opacity: .65;
+    }
+
+    .note-body {
+      flex: 1;
+      padding: 4px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .note-title {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.25;
+      border-bottom: 1px solid rgba(0, 0, 0, .1);
+      padding-bottom: 6px;
+    }
+
+    .note-sheet.is-default .note-title {
+      border-bottom-color: var(--md-outline-variant);
+    }
+
+    .note-text {
+      font-size: .86rem;
+      line-height: 1.48;
+      outline: 0;
+      min-height: 74px;
+    }
+
+    .note-text.f-b { font-weight: 700; }
+    .note-text.f-i { font-style: italic; }
+    .note-text.f-u { text-decoration: underline; }
+    .note-text.f-s { text-decoration: line-through; }
+    .note-text.f-u.f-s { text-decoration: underline line-through; }
+
+    .note-text ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .note-toolbox {
+      background: var(--md-surface-low);
+      color: var(--md-on-surface);
+      border-top: 1px solid var(--md-outline-variant);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .note-fmt {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .fmt-btn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 7px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      font-family: var(--font-body);
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: background-color .14s ease, color .14s ease;
+    }
+
+    .fmt-btn:hover {
+      background: var(--md-surface-high);
+    }
+
+    .fmt-btn[aria-pressed="true"] {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    .note-colors {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .n-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--md-surface-low);
+      box-shadow: 0 0 0 1px var(--md-outline-variant);
+      cursor: pointer;
+      transition: transform .14s ease, box-shadow .14s ease;
+    }
+
+    .n-dot:hover {
+      transform: scale(1.12);
+    }
+
+    .n-dot[aria-pressed="true"] {
+      box-shadow: 0 0 0 2px var(--md-primary);
+    }
+
+    /* Nube, offline y privacidad */
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr 44px 1fr 44px 1fr;
+      align-items: start;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+      transition: opacity .25s ease;
+    }
+
+    .node-ic {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--md-tertiary);
+      color: var(--md-on-tertiary);
+      margin-bottom: 6px;
+    }
+
+    .node-ic .ic {
+      width: 24px;
+      height: 24px;
+    }
+
+    .node strong {
+      font-size: .86rem;
+    }
+
+    .node small {
+      font-size: .74rem;
+      color: var(--md-on-surface-variant);
+      line-height: 1.3;
+    }
+
+    .flow-line {
+      position: relative;
+      margin-top: 25px;
+      border-top: 2px solid var(--md-tertiary);
+      transition: border-color .35s ease;
+      overflow: hidden;
+      height: 4px;
+    }
+
+    .flow-line::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: -40%;
+      width: 40%;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--md-primary);
+      opacity: 0;
+    }
+
+    .flow.is-syncing .flow-line::after {
+      opacity: 1;
+      animation: flowPulse 1.1s ease-out forwards;
+    }
+
+    @keyframes flowPulse {
+      from { left: -40%; opacity: 1; }
+      to { left: 100%; opacity: 0; }
+    }
+
+    .flow.is-offline .flow-line {
+      border-top-style: dashed;
+      border-color: var(--md-outline);
+    }
+
+    .flow.is-offline .node-cloud,
+    .flow.is-cal-off .node-cal {
+      opacity: .38;
+      transform: scale(.96);
+    }
+
+    .flow .node {
+      transition: opacity .35s ease, transform .35s var(--ease);
+    }
+
+    .flow.is-cal-off .flow-line-cal {
+      border-top-style: dashed;
+      border-color: var(--md-outline);
+    }
+
+    /* Tarjeta dedicada de Privacidad */
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .lock-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 700;
+      background: var(--md-surface-high);
+      color: var(--md-on-surface-variant);
+      margin-bottom: 12px;
+      transition: background-color .3s ease, color .3s ease, transform .3s var(--ease);
+    }
+
+    .lock-pill.is-locked {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      transform: scale(1.02);
+    }
+
+    .lock-pill .ic {
+      width: 17px;
+      height: 17px;
+    }
+
+    @media (max-width: 820px) {
+      .privacy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .set-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--md-surface-lowest);
+    }
+
+    .set-row+.set-row {
+      margin-top: 8px;
+    }
+
+    .set-row>.ic {
+      color: var(--md-on-surface-variant);
+    }
+
+    .set-text {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.35;
+    }
+
+    .set-text strong {
+      display: block;
+      font-size: .9rem;
+    }
+
+    .set-text span {
+      font-size: .8rem;
+      color: var(--md-on-surface-variant);
+    }
+
+    /* Switch M3 */
+    .switch {
+      flex: none;
+      position: relative;
+      width: 52px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid var(--md-outline);
+      background: var(--md-surface-highest);
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+
+    .thumb {
+      position: absolute;
+      top: 50%;
+      left: 6px;
+      translate: 0 -50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--md-outline);
+      display: grid;
+      place-items: center;
+      transition: left .25s var(--ease), width .25s var(--ease), height .25s var(--ease), background-color .2s ease;
+    }
+
+    .thumb .ic {
+      width: 14px;
+      height: 14px;
+      stroke-width: 3;
+      color: var(--md-primary);
+      opacity: 0;
+    }
+
+    .switch[aria-checked="true"] {
+      background: var(--md-primary);
+      border-color: var(--md-primary);
+    }
+
+    .switch[aria-checked="true"] .thumb {
+      left: 22px;
+      width: 24px;
+      height: 24px;
+      background: var(--md-on-primary);
+    }
+
+    .switch[aria-checked="true"] .thumb .ic {
+      opacity: 1;
+    }
+
+    /* Galería */
+    .gallery-sec {
+      background: var(--band);
+      color: #F5F5FA;
+      padding: 92px 0;
+    }
+
+    .gallery-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .gallery-head p {
+      color: #C6C5D0;
+      max-width: 48ch;
+      margin-top: 12px;
+    }
+
+    .g-controls {
+      display: flex;
+      gap: 10px;
+      flex: none;
+    }
+
+    .g-controls .icon-btn {
+      width: 48px;
+      height: 48px;
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, .24);
+    }
+
+    .gallery {
+      --pad: max(24px, calc((100% - var(--wrap)) / 2 + 24px));
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--pad);
+      padding: 8px var(--pad) 20px;
+      scrollbar-width: none;
+    }
+
+    .gallery::-webkit-scrollbar {
+      display: none;
+    }
+
+    .shot {
+      flex: 0 0 238px;
+      scroll-snap-align: start;
+    }
+
+    .shot:nth-child(even) {
+      margin-top: 40px;
+    }
+
+    .frame {
+      padding: 8px;
+      border-radius: 36px;
+      background: #23232D;
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .frame img {
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 28px;
+      background: #fff;
+    }
+
+    .shot figcaption {
+      margin-top: 14px;
+    }
+
+    .shot strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .shot span {
+      color: #A8A7B8;
+      font-size: .88rem;
+    }
+
+    /* CTA y pie */
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      padding: 56px 52px;
+      border-radius: 40px;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      transition: background-color .25s ease;
+    }
+
+    .cta>div {
+      flex: 1 1 420px;
+    }
+
+    .cta p {
+      opacity: .88;
+      margin-top: 12px;
+      max-width: 46ch;
+    }
+
+    .cta blockquote {
+      margin-top: 20px;
+      padding-left: 14px;
+      border-left: 3px solid currentColor;
+      font-style: italic;
+      opacity: .8;
+      max-width: 46ch;
+    }
+
+    .cta .m3-btn {
+      flex: none;
+      background: var(--md-surface-lowest);
+      color: var(--md-on-surface);
+    }
+
+    .footer {
+      border-top: 1px solid var(--md-outline-variant);
+      padding: 36px 0 48px;
+    }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 28px;
+      font-size: .9rem;
+      color: var(--md-on-surface-variant);
+    }
+
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    .foot-links a {
+      color: var(--md-primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .foot-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 960px) {
+      .hero-shell {
+        padding: 40px 28px;
+      }
+
+      .hero-grid,
+      .sec-head {
+        grid-template-columns: 1fr;
+      }
+
+      .span-7,
+      .span-6,
+      .span-5 {
+        grid-column: span 12;
+      }
+
+      .lock {
+        min-height: 320px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-link {
+        display: none;
+      }
+
+      .flight {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 16px;
+      }
+
+      .hero-shell {
+        border-radius: 28px;
+        padding: 32px 20px 24px;
+      }
+
+      .stage {
+        height: 480px;
+        max-width: 340px;
+      }
+
+      .phone {
+        width: 216px;
+        border-radius: 38px;
+        padding: 8px;
+      }
+
+      .phone img {
+        border-radius: 30px;
+      }
+
+      .float {
+        font-size: .78rem;
+        padding: 10px 12px 10px 10px;
+        gap: 10px;
+      }
+
+      .fl-1 {
+        left: -6px;
+        top: 30px;
+      }
+
+      .fl-2 {
+        right: -6px;
+        bottom: 30px;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: 24px;
+      }
+
+      .demo {
+        padding: 12px;
+      }
+
+      .sched,
+      .sched-col {
+        gap: 4px;
+      }
+
+      .s-blk {
+        padding: 6px 5px;
+        min-height: 46px;
+      }
+
+      .s-blk strong {
+        font-size: .7rem;
+      }
+
+      .s-blk small {
+        font-size: .62rem;
+      }
+
+      .sched-top {
+        flex-wrap: wrap;
+      }
+
+      .flow {
+        grid-template-columns: 1fr 18px 1fr 18px 1fr;
+        gap: 4px;
+      }
+
+      .node small {
+        display: none;
+      }
+
+      .gallery-sec {
+        padding: 64px 0;
+      }
+
+      .g-controls {
+        display: none;
+      }
+
+      .shot {
+        flex-basis: 210px;
+      }
+
+      .cta {
+        padding: 36px 24px;
+        border-radius: 28px;
+      }
+
+      .cta .m3-btn {
+        flex: 1 1 100%;
+        font-size: .95rem;
+        padding: 0 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- Iconos SVG -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5z"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20c1.4 0 2.5-1 2.5-2.3 0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5 0-1.2 1-2.2 2.2-2.2H18a4 4 0 0 0 4-4c0-4.7-4.5-8.5-10-8.5z"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
-  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10.5a4 4 0 0 0 .3-8A6 6 0 0 0 6.2 9.3 4.4 4.4 0 0 0 7 18z"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></symbol>
-</svg>
+  <!-- Íconos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-bird" viewBox="0 0 24 24">
+      <path d="M2 11c3-2.6 6.2-3 10 .5 3.8-3.5 7-3.1 10-.5" />
+      <path d="M12 11.5v2" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" />
+      <path
+        d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+    </symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+    </symbol>
+    <symbol id="i-alarm" viewBox="0 0 24 24">
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3" />
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="4" y="11" width="16" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </symbol>
+    <symbol id="i-finger" viewBox="0 0 24 24">
+      <path d="M12 11v4a6 6 0 0 1-1 3.5" />
+      <path d="M8.5 9.5A3.5 3.5 0 0 1 15.5 11v2.5" />
+      <path d="M5.5 15V11a6.5 6.5 0 0 1 13 0v3" />
+      <path d="M15.5 17.5c-.2 1.2-.6 2.3-1.1 3.2" />
+    </symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24">
+      <path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.4a10 10 0 0 1 13 0M9 15.9a5 5 0 0 1 6 0M12 19.5h.01" />
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M3 19a6 6 0 0 1 12 0" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M16 14.5a5 5 0 0 1 5 4.5" />
+    </symbol>
+    <symbol id="i-note" viewBox="0 0 24 24">
+      <path d="M5 4h14v11l-5 5H5z" />
+      <path d="M14 15v5" />
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24">
+      <path d="M7 18h10.5a4 4 0 0 0 .3-8A6 6 0 0 0 6.2 9.3 4.4 4.4 0 0 0 7 18z" />
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+      <path d="M11 18.5h2" />
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z" />
+    </symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24">
+      <path d="M17 2l3 3-3 3" />
+      <path d="M4 11V9a4 4 0 0 1 4-4h12" />
+      <path d="M7 22l-3-3 3-3" />
+      <path d="M20 13v2a4 4 0 0 1-4 4H4" />
+    </symbol>
+    <symbol id="i-image" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="9" cy="9" r="2" />
+      <path d="M21 15l-5-5L5 21" />
+    </symbol>
+    <symbol id="i-left" viewBox="0 0 24 24">
+      <path d="M15 5l-7 7 7 7" />
+    </symbol>
+    <symbol id="i-right" viewBox="0 0 24 24">
+      <path d="M9 5l7 7-7 7" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none"
+        d="M5 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5z" />
+    </symbol>
+  </svg>
 
-<nav class="nav" aria-label="Navegación principal">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#">
-      <img src="icon.png" alt="Nest">
-      <span>Nest</span>
-      <span class="brand-pill">Windows + Android</span>
-    </a>
-    <div class="nav-links">
-      <a class="nav-link" href="#funciones">Funciones</a>
-      <a class="nav-link" href="#personalizacion">Temas</a>
-      <a class="nav-link" href="#capturas">Android</a>
-      <button class="theme-cycle" type="button" id="themeCycleBtn" title="Cambiar tema (Oscuro / Claro / OLED / Medianoche / Bosque / Sepia)">
-        <svg class="ic"><use href="#i-sun"/></svg>
-      </button>
-      <a class="btn btn-primary" href="#descargar" style="padding: 7px 14px; font-size: 0.85rem;">
-        <svg class="ic" style="width:15px;height:15px"><use href="#i-download"/></svg>
-        Descargar
-      </a>
+  <nav class="nav" aria-label="Principal">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#"><img src="icon.png" alt="">Nest</a>
+      <div class="nav-links">
+        <a class="nav-link state" href="#funciones">Funciones</a>
+        <a class="nav-link state" href="#capturas">Capturas</a>
+        <button class="icon-btn state theme-btn" type="button" id="themeToggle" aria-label="Cambiar a modo oscuro">
+          <svg class="ic i-moon">
+            <use href="#i-moon" />
+          </svg>
+          <svg class="ic i-sun">
+            <use href="#i-sun" />
+          </svg>
+        </button>
+        <a class="m3-btn m3-filled m3-sm state"
+          href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">Descargar</a>
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
 
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="version-row">
-        <span class="pill">Nest Desktop 1.0.0 «Águila»</span>
-        <span class="pill pill-neutral">Android 1.5.2 «Albatros»</span>
-      </div>
-      <h1 class="hero-title">Tu estudio, <span>en sintonía</span> en Windows y Android.</h1>
-      <p class="hero-sub">
-        Diseñada con lenguaje nativo <strong>WinUI 3 / Fluent 2</strong> en Windows 11 y <strong>Material 3</strong> en Android. Horario inteligente, calendario multi-día, ventanas flotantes globales y grupos sincronizados en tiempo real.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="https://github.com/zeriklabs/Nest/releases/latest">
-          <svg class="ic"><use href="#i-win"/></svg>
-          Descargar para Windows 11
-        </a>
-        <a class="btn btn-secondary btn-lg" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">
-          <svg class="ic"><use href="#i-play"/></svg>
-          Google Play (Android)
-        </a>
-      </div>
-      <div class="hero-meta">
-        <span><svg class="ic" style="width:14px;height:14px"><use href="#i-check"/></svg> Instalador WinUI 3 inteligente</span>
-        <span><svg class="ic" style="width:14px;height:14px"><use href="#i-check"/></svg> Motor nativo Rust + offline</span>
-        <span><svg class="ic" style="width:14px;height:14px"><use href="#i-check"/></svg> 100% gratis</span>
-      </div>
-    </div>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-shell">
+        <!-- Vuelo del albatros -->
+        <svg class="flight" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
+          focusable="false">
+          <defs>
+            <path id="flightPath"
+              d="M -80 790 C 300 815 600 790 720 640 C 820 500 830 340 930 262 C 1040 176 1190 150 1310 96" />
+            <mask id="trailMask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1840" height="1220">
+              <path class="trail-reveal"
+                d="M -80 790 C 300 815 600 790 720 640 C 820 500 830 340 930 262 C 1040 176 1190 150 1310 96"
+                fill="none" stroke="#fff" stroke-width="12" pathLength="1" />
+            </mask>
+          </defs>
+          <use href="#flightPath" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-dasharray="1 12" mask="url(#trailMask)" />
+          <g class="bird" fill="currentColor">
+            <g transform="scale(1.25)">
+              <path class="wing" d="M3 -1.5 C 1 -11 -3 -22 -11 -30 C -7 -20 -6 -10 -4 -1.5 Z" />
+              <path class="wing" d="M3 1.5 C 1 11 -3 22 -11 30 C -7 20 -6 10 -4 1.5 Z" />
+              <path d="M17 0 C 14 -2.2 8 -3.4 0 -3.2 C -8 -3 -13 -2 -19 0 C -13 2 -8 3 0 3.2 C 8 3.4 14 2.2 17 0 Z" />
+            </g>
+            <animateMotion dur="3.2s" begin="0.9s" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;1"
+              keyTimes="0;1" keySplines=".45 0 .25 1">
+              <mpath href="#flightPath" />
+            </animateMotion>
+          </g>
+        </svg>
 
-    <!-- Mockup interactivo de ventana Windows 11 de Nest Desktop -->
-    <div class="win-stage">
-      <div class="win-frame" aria-label="Vista previa de Nest Desktop en Windows 11">
-        <div class="win-titlebar">
-          <div class="win-title"><img src="icon.png" alt="">Nest Desktop</div>
-          <span class="win-status-pill">● Sincronizado</span>
-          <div class="win-controls" aria-hidden="true"><span>─</span><span>□</span><span>✕</span></div>
+        <div class="hero-grid">
+          <div>
+            <span class="version-chip"><svg class="ic">
+                <use href="#i-bird" />
+              </svg>Versión 1.5.2 «Albatros»</span>
+            <h1 class="hero-title">Tu estudio,<br>en sintonía.</h1>
+            <p class="tagline">Dale vuelo a tu organización con Nest para Android.</p>
+            <p class="hero-sub">Nest está diseñada para ser el compañero ideal en tu proceso de aprendizaje: gestiona
+              tu horario, recordatorios y notas de forma eficiente, y colabora en grupos con tus compañeros.</p>
+            <div class="hero-actions">
+              <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">
+                <img src="https://play.google.com/intl/en_us/badges/static/images/badges/es-419_badge_web_generic.png"
+                  alt="Disponible en Google Play">
+              </a>
+              <a class="m3-btn m3-outlined state" href="#funciones">Ver funciones</a>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="phone">
+              <img src="screenshots/captura-5.jpg"
+                alt="Pantalla de inicio de la app Nest con los recordatorios y notas del día">
+            </div>
+            <div class="float fl-1" aria-hidden="true">
+              <span class="dot"><svg class="ic">
+                  <use href="#i-alarm" />
+                </svg></span>
+              <span><strong>Examen de Cálculo</strong><small>Viernes, 9:00, urgente</small></span>
+            </div>
+            <div class="float fl-2" aria-hidden="true">
+              <span class="avatars"><span class="av av-1">A</span><span class="av av-2">L</span><span
+                  class="av av-3">J</span></span>
+              <span><strong>Equipo 4</strong><small>Nueva encuesta</small></span>
+            </div>
+          </div>
         </div>
-        <div class="win-body">
-          <aside class="win-sidebar" aria-hidden="true">
-            <div class="win-nav-item active">Inicio</div>
-            <div class="win-nav-item">Horario</div>
-            <div class="win-nav-item">Recordatorios</div>
-            <div class="win-nav-item">Calendario</div>
-            <div class="win-nav-item">Notas</div>
-            <div class="win-nav-item">Grupos</div>
-            <div class="win-nav-item" style="margin-top:auto">Configuración</div>
-          </aside>
-          <div class="win-main">
-            <div class="win-greet">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="funciones" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="h2">Todo lo que incluye Nest 1.5.2</h2>
+          <p>Hecha en Material 3 para estudiantes que buscan claridad, con widgets, alertas que sí se notan y
+            sincronización con tu calendario. Toca las tarjetas para probarla.</p>
+        </div>
+
+        <div class="bento">
+          <!-- 1. Tareas y recordatorios -->
+          <article class="card span-7">
+            <div class="card-head">
+              <span class="ic-box"><svg class="ic">
+                  <use href="#i-bell" />
+                </svg></span>
+              <span class="badge">Categorías y prioridad</span>
+            </div>
+            <div class="card-copy">
+              <h3>Tareas y recordatorios</h3>
+              <p>Gestiona tus deberes, exámenes y proyectos con precisión. Clasifícalos por categoría, márcalos como
+                prioridad e importa tareas directamente desde tus grupos.</p>
+            </div>
+            <div class="demo" id="remDemo">
+              <div class="chips" role="group" aria-label="Filtrar por categoría">
+                <button class="fchip state" type="button" data-filter="all" aria-pressed="true"><svg class="ic">
+                    <use href="#i-check" />
+                  </svg>Todas</button>
+                <button class="fchip state" type="button" data-filter="tarea" aria-pressed="false"><svg class="ic">
+                    <use href="#i-check" />
+                  </svg>Tareas</button>
+                <button class="fchip state" type="button" data-filter="examen" aria-pressed="false"><svg class="ic">
+                    <use href="#i-check" />
+                  </svg>Exámenes</button>
+                <button class="fchip state" type="button" data-filter="proyecto" aria-pressed="false"><svg class="ic">
+                    <use href="#i-check" />
+                  </svg>Proyectos</button>
+              </div>
+              <ul class="rem-list">
+                <li class="rem" data-cat="tarea">
+                  <button class="cbox" type="button" role="checkbox" aria-checked="false"
+                    aria-label="Marcar Práctica de Física como hecha"><svg class="ic">
+                      <use href="#i-check" />
+                    </svg></button>
+                  <div class="rem-body"><span class="rem-title">Práctica de Física</span><span class="rem-sub"><span
+                        class="tag">Tarea</span>Hoy, 18:00</span></div>
+                  <button class="star state" type="button" aria-pressed="true"
+                    aria-label="Prioridad: Práctica de Física"><svg class="ic">
+                      <use href="#i-star" />
+                    </svg></button>
+                </li>
+                <li class="rem" data-cat="examen">
+                  <button class="cbox" type="button" role="checkbox" aria-checked="false"
+                    aria-label="Marcar Examen de Cálculo como hecho"><svg class="ic">
+                      <use href="#i-check" />
+                    </svg></button>
+                  <div class="rem-body"><span class="rem-title">Examen de Cálculo</span><span class="rem-sub"><span
+                        class="tag">Examen</span><span class="tag tag-urgent">Urgente</span>Viernes, 9:00</span></div>
+                  <button class="star state" type="button" aria-pressed="true"
+                    aria-label="Prioridad: Examen de Cálculo"><svg class="ic">
+                      <use href="#i-star" />
+                    </svg></button>
+                </li>
+                <li class="rem" data-cat="proyecto">
+                  <button class="cbox" type="button" role="checkbox" aria-checked="false"
+                    aria-label="Marcar Avance del proyecto final como hecho"><svg class="ic">
+                      <use href="#i-check" />
+                    </svg></button>
+                  <div class="rem-body"><span class="rem-title">Avance del proyecto final</span><span
+                      class="rem-sub"><span class="tag">Proyecto</span><span class="tag tag-group">De Equipo
+                        4</span>Lunes</span></div>
+                  <button class="star state" type="button" aria-pressed="false"
+                    aria-label="Prioridad: Avance del proyecto final"><svg class="ic">
+                      <use href="#i-star" />
+                    </svg></button>
+                </li>
+                <li class="rem" data-cat="tarea">
+                  <button class="cbox" type="button" role="checkbox" aria-checked="false"
+                    aria-label="Marcar Leer el capítulo 3 como hecho"><svg class="ic">
+                      <use href="#i-check" />
+                    </svg></button>
+                  <div class="rem-body"><span class="rem-title">Leer el capítulo 3</span><span class="rem-sub"><span
+                        class="tag">Tarea</span>Mañana</span></div>
+                  <button class="star state" type="button" aria-pressed="false"
+                    aria-label="Prioridad: Leer el capítulo 3"><svg class="ic">
+                      <use href="#i-star" />
+                    </svg></button>
+                </li>
+              </ul>
+              <div class="rem-foot"><span id="remCount" aria-live="polite">4 pendientes</span><span>Toca la estrella
+                  para priorizar</span></div>
+            </div>
+          </article>
+
+          <!-- 2. Alarma urgente -->
+          <article class="card card-dark span-5">
+            <div class="card-head">
+              <span class="ic-box"><svg class="ic">
+                  <use href="#i-alarm" />
+                </svg></span>
+              <span class="badge">Alarma urgente</span>
+            </div>
+            <div class="card-copy">
+              <h3>Alertas que no se pierden</h3>
+              <p>Los recordatorios urgentes pueden despertar tu pantalla con un aviso a pantalla completa para que los
+                marques como completados al momento.</p>
+            </div>
+            <div class="lock" id="lock">
+              <div class="lock-live">
+                <span class="lock-time">23:59</span>
+                <span class="alarm-pill"><i></i>Urgente</span>
+                <strong>Entregar proyecto de Física</strong>
+                <span class="lock-sub">Vence hoy</span>
+                <div class="lock-actions">
+                  <button type="button" class="m3-btn btn-light state" data-act="done">Completado</button>
+                  <button type="button" class="m3-btn btn-ghost state" data-act="ok">Entendido</button>
+                </div>
+              </div>
+              <div class="lock-done" aria-live="polite">
+                <span class="done-ic"><svg class="ic">
+                    <use href="#i-check" />
+                  </svg></span>
+                <strong id="lockMsg">Marcado como completado</strong>
+                <button type="button" id="lockReset">Ver la alarma otra vez</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Horario inteligente + PNG -->
+          <article class="card span-7">
+            <div class="card-head">
+              <span class="ic-box"><svg class="ic">
+                  <use href="#i-clock" />
+                </svg></span>
+              <span class="badge">Comparte como imagen PNG</span>
+            </div>
+            <div class="card-copy">
+              <h3>Horario inteligente que puedes compartir</h3>
+              <p>Configura tus asignaturas en una sola pasada. ¿Un día festivo o una clase cancelada? Descarta sesiones
+                específicas sin alterar tu horario base, y exporta tu semana como una imagen lista para enviar.</p>
+            </div>
+            <div class="demo" style="position:relative;overflow:hidden">
+              <div class="sched-top">
+                <span class="demo-hint">Toca una clase para descartar solo esa sesión.</span>
+                <button type="button" class="m3-btn m3-tonal m3-sm state" id="exportBtn"><svg class="ic">
+                    <use href="#i-image" />
+                  </svg>Exportar PNG</button>
+              </div>
+              <div class="sched-frame">
+                <div class="sched" id="sched">
+                  <!-- Encabezados de días -->
+                  <span class="sched-d" style="border-bottom:0"></span>
+                  <span class="sched-d">Lun</span>
+                  <span class="sched-d is-today">Mar</span>
+                  <span class="sched-d">Mié</span>
+                  <span class="sched-d">Jue</span>
+                  <span class="sched-d">Vie</span>
+
+                  <!-- Columna de horas + líneas guía -->
+                  <span class="sched-hr" style="grid-row:2">07:00</span><span class="sched-line" style="grid-row:2"></span>
+                  <span class="sched-hr" style="grid-row:3">08:00</span><span class="sched-line" style="grid-row:3"></span>
+                  <span class="sched-hr" style="grid-row:4">09:00</span><span class="sched-line" style="grid-row:4"></span>
+                  <span class="sched-hr" style="grid-row:5">10:00</span><span class="sched-line" style="grid-row:5"></span>
+                  <span class="sched-hr" style="grid-row:6">11:00</span><span class="sched-line" style="grid-row:6"></span>
+                  <span class="sched-hr" style="grid-row:7">12:00</span><span class="sched-line" style="grid-row:7"></span>
+                  <span class="sched-hr" style="grid-row:8">13:00</span><span class="sched-line" style="grid-row:8"></span>
+
+                  <!-- Bloques proporcionales (estilo ScheduleFragment.java) -->
+                  <button type="button" class="s-blk cls-a" style="grid-column:2;grid-row:2/4" data-day="del lunes"
+                    data-time="B-204" aria-pressed="false"><strong>Cálculo</strong><small>B-204</small></button>
+                  <button type="button" class="s-blk cls-e" style="grid-column:2;grid-row:5/7" data-day="del lunes"
+                    data-time="A-12" aria-pressed="false"><strong>Inglés</strong><small>A-12</small></button>
+                  <button type="button" class="s-blk cls-b" style="grid-column:2;grid-row:7/9" data-day="del lunes"
+                    data-time="Lab 2" aria-pressed="false"><strong>Química</strong><small>Lab 2</small></button>
+
+                  <button type="button" class="s-blk cls-c" style="grid-column:3;grid-row:3/5" data-day="del martes"
+                    data-time="Lab 3" aria-pressed="false"><strong>Física</strong><small>Lab 3</small></button>
+                  <button type="button" class="s-blk cls-b" style="grid-column:3;grid-row:5/7" data-day="del martes"
+                    data-time="C-101" aria-pressed="false"><strong>Química</strong><small>C-101</small></button>
+                  <button type="button" class="s-blk cls-d" style="grid-column:3;grid-row:7/9" data-day="del martes"
+                    data-time="T-04" aria-pressed="false"><strong>Taller</strong><small>T-04</small></button>
+
+                  <button type="button" class="s-blk cls-a" style="grid-column:4;grid-row:2/4" data-day="del miércoles"
+                    data-time="B-204" aria-pressed="false"><strong>Cálculo</strong><small>B-204</small></button>
+                  <button type="button" class="s-blk cls-d" style="grid-column:4;grid-row:5/7" data-day="del miércoles"
+                    data-time="T-04" aria-pressed="false"><strong>Taller</strong><small>T-04</small></button>
+                  <button type="button" class="s-blk cls-c" style="grid-column:4;grid-row:7/9" data-day="del miércoles"
+                    data-time="Lab 3" aria-pressed="false"><strong>Física</strong><small>Lab 3</small></button>
+
+                  <button type="button" class="s-blk cls-c is-off" style="grid-column:5;grid-row:3/5" data-day="del jueves"
+                    data-time="Lab 3" aria-pressed="true"><strong>Física</strong><small>Descartada</small></button>
+                  <button type="button" class="s-blk cls-b" style="grid-column:5;grid-row:5/7" data-day="del jueves"
+                    data-time="C-101" aria-pressed="false"><strong>Química</strong><small>C-101</small></button>
+                  <button type="button" class="s-blk cls-a" style="grid-column:5;grid-row:7/9" data-day="del jueves"
+                    data-time="B-204" aria-pressed="false"><strong>Cálculo</strong><small>B-204</small></button>
+
+                  <button type="button" class="s-blk cls-e" style="grid-column:6;grid-row:4/6" data-day="del viernes"
+                    data-time="A-12" aria-pressed="false"><strong>Inglés</strong><small>A-12</small></button>
+                  <button type="button" class="s-blk cls-c" style="grid-column:6;grid-row:6/8" data-day="del viernes"
+                    data-time="Lab 1" aria-pressed="false"><strong>Lab</strong><small>Lab 1</small></button>
+                </div>
+              </div>
+              <p class="sched-status" id="schedStatus" aria-live="polite"><strong>Física del jueves</strong> está
+                descartada. Tu horario base sigue igual.</p>
+              <div class="snackbar" id="snackbar" role="status"><svg class="ic">
+                  <use href="#i-check" />
+                </svg>Horario guardado como imagen en tu galería</div>
+            </div>
+          </article>
+
+          <!-- 4. Calendario multi-día -->
+          <article class="card span-5">
+            <div class="card-head">
+              <span class="ic-box"><svg class="ic">
+                  <use href="#i-cal" />
+                </svg></span>
+              <span class="badge">Nuevo en 1.5.2</span>
+            </div>
+            <div class="card-copy">
+              <h3>Calendario multi-día y recurrencias</h3>
+              <p>Semanas de exámenes en barras continuas, eventos de todo el día en pastillas y recordatorios con hora
+                con franja lateral. Completa una sola ocurrencia sin cerrar toda la serie.</p>
+            </div>
+            <div class="demo">
+              <div class="cal-box" id="calGrid">
+                <div class="cal-month-bar">
+                  <span>Mayo 2026</span>
+                  <span>Hoy</span>
+                </div>
+                <div class="cal-days" aria-hidden="true">
+                  <span class="sun">D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>
+                </div>
+
+                <!-- Semana 1 -->
+                <div class="cal-week">
+                  <button type="button" class="cal-cell"><div class="cal-cell-top"><span class="cal-num is-sun">10</span></div></button>
+                  <button type="button" class="cal-cell"><div class="cal-cell-top"><span class="cal-num">11</span></div><div class="cal-dots"><span class="cal-dot dot-p"></span></div></button>
+                  <button type="button" class="cal-cell is-selected"><div class="cal-cell-top"><span class="cal-num is-today">12</span><span class="cal-extra">+1</span></div><div class="cal-dots"><span class="cal-dot dot-e"></span><span class="cal-dot dot-p"></span></div></button>
+                  <button type="button" class="cal-cell"><div class="cal-cell-top"><span class="cal-num">13</span></div></button>
+                  <button type="button" class="cal-cell"><div class="cal-cell-top"><span class="cal-num">14</span></div><div class="cal-dots"><span class="cal-dot dot-e"></span></div></button>
+                  <button type="button" class="cal-cell"><div class="cal-cell-top"><span class="cal-num">15</span></div></button>
+                  <button type="button" class="cal-cell"><div class="cal-cell-top"><span class="cal-num">16</span></div><div class="cal-dots"><span class="cal-dot dot-d"></span></div></button>
+
+                  <div class="cal-overlay" aria-hidden="true">
+                    <div class="cal-lane">
+                      <div class="ev ev-multi" style="grid-column:2/span 4">Semana de parciales</div>
+                      <div class="ev ev-allday" style="grid-column:6/span 1">Feriado</div>
+                    </div>
+                    <div class="cal-lane">
+                      <div class="ev ev-timed" style="grid-column:3/span 2">Lab 10:00</div>
+                      <div class="ev ev-urgent" style="grid-column:5/span 1">Entrega</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Semana 2 -->
+                <div class="cal-week">
+                  <button type="button" class="cal-cell"><div class="cal-cell-top"><span class="cal-num is-sun">17</span></div></button>
+                  <button type="button" class="cal-cell"><div class="cal-cell-top"><span class="cal-num">18</span></div><div class="cal-dots"><span class="cal-dot dot-p"></span></div></button>
+                  <button type="button" class="cal-cell"><div class="cal-cell-top"><span class="cal-num">19</span></div></button>
+                  <button type="button" class="cal-cell"><div class="cal-cell-top"><span class="cal-num">20</span></div><div class="cal-dots"><span class="cal-dot dot-p"></span></div></button>
+                  <button type="button" class="cal-cell"><div class="cal-cell-top"><span class="cal-num">21</span></div></button>
+                  <button type="button" class="cal-cell"><div class="cal-cell-top"><span class="cal-num">22</span></div><div class="cal-dots"><span class="cal-dot dot-d"></span></div></button>
+                  <button type="button" class="cal-cell"><div class="cal-cell-top"><span class="cal-num">23</span></div></button>
+
+                  <div class="cal-overlay" aria-hidden="true">
+                    <div class="cal-lane">
+                      <div class="ev ev-multi" style="grid-column:3/span 3">Proyecto final</div>
+                    </div>
+                    <div class="cal-lane">
+                      <div class="ev ev-timed" style="grid-column:2/span 1">Repaso</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="recur" id="recur">
+                <button class="cbox" type="button" role="checkbox" aria-checked="false"
+                  aria-labelledby="recurTitle"><svg class="ic">
+                    <use href="#i-check" />
+                  </svg></button>
+                <div class="rem-body">
+                  <span class="rem-title" id="recurTitle">Repasar Inglés</span>
+                  <span class="rem-sub" id="recurSub" aria-live="polite"><svg class="ic">
+                      <use href="#i-repeat" />
+                    </svg>Se repite cada lunes</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Widgets -->
+          <article class="card card-tonal span-6">
+            <div class="card-head">
+              <span class="ic-box"><svg class="ic">
+                  <use href="#i-grid" />
+                </svg></span>
+              <span class="badge">Widgets Android</span>
+            </div>
+            <div class="card-copy">
+              <h3>Tu día desde la pantalla de inicio</h3>
+              <p>Agrega a tu pantalla de inicio widgets de clase actual, saludo, horario y recordatorios para ver tu día
+                sin abrir la app.</p>
+            </div>
+            <div class="demo">
+              <div class="home" aria-hidden="true">
+                <div class="w w-wide"><strong>Buenas tardes</strong><span>Tienes 2 pendientes para hoy</span></div>
+                <div class="w w-sm"><small>Ahora</small><strong>Cálculo II</strong><span>Aula B-204, hasta 10:00</span>
+                  <div class="w-bar"><i></i></div>
+                </div>
+                <div class="w w-sm"><small>Siguiente</small><strong>Física</strong><span>10:30, Lab 3</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Grupos -->
+          <article class="card span-6">
+            <div class="card-head">
+              <span class="ic-box"><svg class="ic">
+                  <use href="#i-users" />
+                </svg></span>
+              <span class="badge">Código de invitación</span>
+            </div>
+            <div class="card-copy">
+              <h3>Grupos de estudio</h3>
+              <p>Comparte tareas, crea encuestas rápidas e importa entregas del equipo directo a tu agenda. La
+                organización es mejor en equipo.</p>
+            </div>
+            <div class="demo">
+              <div class="g-head">
+                <span class="avatars" aria-hidden="true"><span class="av av-1">A</span><span
+                    class="av av-2">L</span><span class="av av-3">J</span><span class="av av-more">+1</span></span>
+                <div>
+                  <div class="g-name">Equipo 4</div>
+                  <div class="g-sub">4 integrantes</div>
+                </div>
+                <span class="code" title="Código de invitación">NST-482</span>
+              </div>
+              <div class="poll">
+                <p class="poll-q" id="pollQ">¿Cuándo nos reunimos?</p>
+                <div id="poll" role="group" aria-labelledby="pollQ">
+                  <button type="button" class="opt state" data-votes="5" aria-pressed="false"><span
+                      class="opt-fill"></span><svg class="ic">
+                      <use href="#i-check" />
+                    </svg><span class="opt-label">Jueves</span><span class="opt-pct"></span></button>
+                  <button type="button" class="opt state" data-votes="3" aria-pressed="false"><span
+                      class="opt-fill"></span><svg class="ic">
+                      <use href="#i-check" />
+                    </svg><span class="opt-label">Viernes</span><span class="opt-pct"></span></button>
+                  <button type="button" class="opt state" data-votes="1" aria-pressed="false"><span
+                      class="opt-fill"></span><svg class="ic">
+                      <use href="#i-check" />
+                    </svg><span class="opt-label">Sábado</span><span class="opt-pct"></span></button>
+                </div>
+              </div>
+              <div class="share">
+                <div><strong>Ana compartió una tarea</strong><small>Avance del proyecto final, para el lunes</small>
+                </div>
+                <button type="button" class="m3-btn m3-tonal m3-sm state" id="importBtn">Importar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Notas -->
+          <article class="card span-5">
+            <div class="card-head">
+              <span class="ic-box"><svg class="ic">
+                  <use href="#i-note" />
+                </svg></span>
+              <span class="badge">Texto enriquecido</span>
+            </div>
+            <div class="card-copy">
+              <h3>Notas rápidas</h3>
+              <p>Escribe apuntes, fórmulas e ideas con formato de texto (negrita, cursiva, subrayado, tachado y listas)
+                y elige su color pastel para distinguirlas al instante.</p>
+            </div>
+            <div class="demo">
+              <div class="note-sheet" id="noteSheet">
+                <div class="note-head">
+                  <span>Hoy, 14:20</span>
+                  <span>Nota</span>
+                </div>
+                <div class="note-body">
+                  <div class="note-title">Fórmulas para el parcial</div>
+                  <div class="note-text" id="noteText" contenteditable="true" spellcheck="false"
+                    aria-label="Vista previa editable de nota">
+                    <ul>
+                      <li>v = d / t (velocidad constante)</li>
+                      <li>a = Δv / t (aceleración)</li>
+                      <li>Llevar calculadora y formulario</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="note-toolbox">
+                  <div class="note-fmt" id="noteFmt" role="toolbar" aria-label="Formato de texto">
+                    <button type="button" class="fmt-btn" data-fmt="b" aria-pressed="false" title="Negrita"><b>B</b></button>
+                    <button type="button" class="fmt-btn" data-fmt="i" aria-pressed="false" title="Cursiva"><i>I</i></button>
+                    <button type="button" class="fmt-btn" data-fmt="u" aria-pressed="false" title="Subrayado"><u>U</u></button>
+                    <button type="button" class="fmt-btn" data-fmt="s" aria-pressed="false" title="Tachado"><s>S</s></button>
+                    <button type="button" class="fmt-btn" data-fmt="list" aria-pressed="true" title="Lista con viñetas">• Lista</button>
+                  </div>
+                  <div class="note-colors" id="noteColors" role="group" aria-label="Color de nota">
+                    <button type="button" class="n-dot" data-bg="default" style="background:#FFFFFF" aria-pressed="false" title="Predeterminado"></button>
+                    <button type="button" class="n-dot" data-bg="var(--note-pink)" style="background:#FFCDD2" aria-pressed="false" title="Rosa"></button>
+                    <button type="button" class="n-dot" data-bg="var(--note-yellow)" style="background:#FFF9C4" aria-pressed="true" title="Amarillo"></button>
+                    <button type="button" class="n-dot" data-bg="var(--note-green)" style="background:#C8E6C9" aria-pressed="false" title="Verde"></button>
+                    <button type="button" class="n-dot" data-bg="var(--note-blue)" style="background:#BBDEFB" aria-pressed="false" title="Azul"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. Calendario y Nube (animado al hacer scroll) -->
+          <article class="card card-emerald span-7" id="syncCard">
+            <div class="card-head">
+              <span class="ic-box"><svg class="ic">
+                  <use href="#i-cloud" />
+                </svg></span>
+              <span class="badge">Nube + Calendario</span>
+            </div>
+            <div class="card-copy">
+              <h3>Sincronización en la nube y con tu calendario</h3>
+              <p>Tus cambios se respaldan automáticamente y puedes sincronizar tus recordatorios con el calendario que
+                elijas en tu Android, incluso si trabajas sin conexión.</p>
+            </div>
+            <div class="demo">
+              <div class="flow is-offline is-cal-off" id="flow" aria-hidden="true">
+                <div class="node"><span class="node-ic"><svg class="ic">
+                      <use href="#i-phone" />
+                    </svg></span><strong>Nest</strong><small>Creas un recordatorio</small></div>
+                <span class="flow-line"></span>
+                <div class="node node-cloud"><span class="node-ic"><svg class="ic">
+                      <use href="#i-cloud" />
+                    </svg></span><strong>Nube</strong><small>Respaldo en vivo</small></div>
+                <span class="flow-line flow-line-cal"></span>
+                <div class="node node-cal"><span class="node-ic"><svg class="ic">
+                      <use href="#i-cal" />
+                    </svg></span><strong>Calendario</strong><small>El que tú elijas</small></div>
+              </div>
+              <div class="set-row" id="net">
+                <svg class="ic">
+                  <use href="#i-wifi" />
+                </svg>
+                <div class="set-text"><strong id="netLabel">Conexión a internet</strong><span id="netStatus"
+                    aria-live="polite">Sin conexión. Tus cambios se guardan localmente.</span></div>
+                <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="netLabel"><span
+                    class="thumb"><svg class="ic">
+                      <use href="#i-check" />
+                    </svg></span></button>
+              </div>
+              <div class="set-row" id="calSync">
+                <svg class="ic">
+                  <use href="#i-cal" />
+                </svg>
+                <div class="set-text"><strong id="calSyncLabel">Sincronizar con calendario</strong><span id="calSyncStatus"
+                    aria-live="polite">Desactivado</span></div>
+                <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="calSyncLabel"><span
+                    class="thumb"><svg class="ic">
+                      <use href="#i-check" />
+                    </svg></span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. Privacidad separada (animada al hacer scroll) -->
+          <article class="card span-12" id="privacyCard">
+            <div class="privacy-grid">
               <div>
-                <strong>Buenas tardes</strong>
-                <div><small>Tu día organizado en un vistazo</small></div>
+                <div class="card-head" style="margin-bottom:14px">
+                  <span class="ic-box"><svg class="ic">
+                      <use href="#i-lock" />
+                    </svg></span>
+                  <span class="badge">Privacidad</span>
+                </div>
+                <div class="card-copy">
+                  <h3>Protege tu agenda con huella o PIN</h3>
+                  <p>Activa el bloqueo de la aplicación para que solo tú puedas acceder a tus notas, horarios y
+                    recordatorios usando huella digital, patrón o PIN de tu dispositivo.</p>
+                </div>
               </div>
-              <span class="chip">Alt + M rápido</span>
+              <div class="demo" style="margin-top:0">
+                <span class="lock-pill" id="lockPill"><svg class="ic">
+                    <use href="#i-lock" />
+                  </svg><span id="lockPillText">Sin bloqueo activo</span></span>
+                <div class="set-row" id="bio">
+                  <svg class="ic">
+                    <use href="#i-finger" />
+                  </svg>
+                  <div class="set-text"><strong id="bioLabel">Bloqueo con huella o PIN</strong><span id="bioStatus"
+                      aria-live="polite">Desactivado</span></div>
+                  <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="bioLabel"><span
+                      class="thumb"><svg class="ic">
+                        <use href="#i-check" />
+                      </svg></span></button>
+                </div>
+              </div>
             </div>
-            <div class="win-cards">
-              <div class="mini-card">
-                <div class="mini-label">Ahora</div>
-                <div class="mini-title">Cálculo Vectorial</div>
-                <div class="mini-sub">Aula B-204 • Termina 10:00</div>
-                <div class="mini-bar"><i></i></div>
-              </div>
-              <div class="mini-card">
-                <div class="mini-label">Siguiente clase</div>
-                <div class="mini-title">Física Moderna</div>
-                <div class="mini-sub">10:30 – 12:00 • Lab 3</div>
-              </div>
-            </div>
-            <div class="mini-card">
-              <div class="mini-label" style="margin-bottom:6px">Pendientes destacados</div>
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;padding:4px 0;border-bottom:1px solid var(--border-light)">
-                <span>Entrega proyecto final</span>
-                <span class="chip chip-danger">Urgente</span>
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;padding:5px 0 0">
-                <span>Repasar apuntes de Química</span>
-                <span class="chip chip-success">Hoy 19:00</span>
-              </div>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
+    </section>
+  </main>
 
-      <!-- Ventana flotante simulada Alt+M -->
-      <div class="float-card" aria-hidden="true">
-        <div class="float-head">
-          <span>Recordatorio rápido</span>
-          <span><kbd class="kbd">Alt</kbd> + <kbd class="kbd">M</kbd></span>
-        </div>
-        <div class="float-input">Examen de Cálculo mañana 9:00 urgente</div>
-        <div class="float-chips">
-          <span class="chip">Examen</span>
-          <span class="chip">Mañana 09:00</span>
-          <span class="chip chip-danger">Urgente</span>
-        </div>
+  <section id="capturas" class="gallery-sec">
+    <div class="wrap gallery-head">
+      <div>
+        <h2 class="h2">Mira Nest por dentro</h2>
+        <p>Tu día, tus tareas, tus notas y tus grupos, siempre a la mano. Desliza para ver más.</p>
+      </div>
+      <div class="g-controls">
+        <button class="icon-btn state" type="button" data-dir="-1" aria-label="Captura anterior"><svg class="ic">
+            <use href="#i-left" />
+          </svg></button>
+        <button class="icon-btn state" type="button" data-dir="1" aria-label="Captura siguiente"><svg class="ic">
+            <use href="#i-right" />
+          </svg></button>
       </div>
     </div>
-  </div>
-</header>
+    <div class="gallery" id="gallery" tabindex="0" aria-label="Capturas de pantalla de Nest">
+      <figure class="shot">
+        <div class="frame"><img src="screenshots/captura-5.jpg"
+            alt="Pantalla de inicio de Nest con recordatorios y notas recientes" loading="lazy"></div>
+        <figcaption><strong>Inicio</strong><span>Tu día en un vistazo</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="frame"><img src="screenshots/captura-1.jpg"
+            alt="Lista de recordatorios de Nest con fechas y prioridades" loading="lazy"></div>
+        <figcaption><strong>Recordatorios</strong><span>Que nada se te pase</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="frame"><img src="screenshots/captura-3.jpg" alt="Grupos de Nest con códigos de invitación"
+            loading="lazy"></div>
+        <figcaption><strong>Grupos</strong><span>Organízate en equipo</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="frame"><img src="screenshots/captura-4.jpg" alt="Notas rápidas de Nest en tarjetas de colores"
+            loading="lazy"></div>
+        <figcaption><strong>Notas rápidas</strong><span>Ideas en tarjetas de colores</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="frame"><img src="screenshots/captura-2.jpg"
+            alt="Horario semanal de Nest con las materias de la semana" loading="lazy"></div>
+        <figcaption><strong>Horario semanal</strong><span>Todas tus clases ordenadas</span></figcaption>
+      </figure>
+    </div>
+  </section>
 
-<main>
-  <section id="funciones" class="section">
+  <section class="section">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="cta">
         <div>
-          <h2 class="h2">Pensada para estudiar sin fricción</h2>
-          <p class="sec-sub">Cada detalle de Nest Desktop está diseñado para aprovechar Windows 11 con atajos globales, velocidad nativa y paridad 1:1 con Android.</p>
+          <h2 class="h2">El control de tu semestre empieza aquí</h2>
+          <p>Descarga Nest 1.5.2 «Albatros» gratis en Google Play y lleva tus clases, recordatorios y grupos siempre en
+            sintonía.</p>
+          <blockquote>Un nido no es para quedarse, sino para prepararse y volar alto.</blockquote>
         </div>
-      </div>
-
-      <div class="bento">
-        <!-- 1. Atajos globales + Lenguaje natural interactivo -->
-        <article class="card tile span-7">
-          <div class="tile-head">
-            <span class="tile-ic"><svg class="ic"><use href="#i-bolt"/></svg></span>
-            <div style="display:flex;gap:6px">
-              <kbd class="kbd">Alt + N</kbd>
-              <kbd class="kbd">Alt + M</kbd>
-            </div>
-          </div>
-          <div>
-            <h3>Ventanas flotantes globales con lenguaje natural</h3>
-            <p>Desde cualquier app de Windows, pulsa <strong>Alt + N</strong> para abrir una nota flotante siempre visible o <strong>Alt + M</strong> para crear un recordatorio escribiendo natural. Pruébalo aquí:</p>
-          </div>
-          <div class="nlp-box">
-            <input id="nlpInput" class="nlp-input" type="text" value="Examen de Física mañana a las 10:30 urgente" aria-label="Prueba el analizador de recordatorios">
-            <div id="nlpOut" class="nlp-out" aria-live="polite"></div>
-          </div>
-        </article>
-
-        <!-- 2. Calendario multi-día + recurrencias 1.5.2 -->
-        <article class="card tile span-5">
-          <div class="tile-head">
-            <span class="tile-ic"><svg class="ic"><use href="#i-cal"/></svg></span>
-            <span class="pill pill-neutral">Paridad Android 1.5.2</span>
-          </div>
-          <div>
-            <h3>Calendario multi-día y recurrencias inteligentes</h3>
-            <p>Barras continuas de varios días, pastillas de todo el día y eventos con hora con franja lateral. Completa una sola ocurrencia repetida sin cerrar toda la serie.</p>
-          </div>
-          <div class="cal-demo" aria-hidden="true">
-            <div class="cal-days"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-            <div class="cal-lane">
-              <div class="bar-multi">Semana de exámenes</div>
-              <div class="bar-allday">Feriado</div>
-            </div>
-            <div class="cal-lane">
-              <div class="bar-timed">10:00 Lab Química</div>
-              <div class="bar-urgent">18:00 Entrega final</div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3. Horario inteligente + Exportar PNG/PDF -->
-        <article class="card tile span-6">
-          <div class="tile-head">
-            <span class="tile-ic"><svg class="ic"><use href="#i-clock"/></svg></span>
-            <div style="display:flex;gap:6px">
-              <span class="chip">PNG 2×</span>
-              <span class="chip">PDF</span>
-              <span class="chip">JSON</span>
-            </div>
-          </div>
-          <div>
-            <h3>Horario inteligente y exportación en un clic</h3>
-            <p>Cancela una clase de hoy o pausa tu semana sin perder tu horario base, y compártelo como imagen PNG de alta resolución, PDF o archivo JSON.</p>
-          </div>
-          <div class="sched-grid" aria-hidden="true">
-            <div class="sched-col"><div class="sched-day">Lun</div><div class="s-blk"><strong>Cálculo</strong><small>07:00</small></div><div class="s-blk"><strong>Inglés</strong><small>11:00</small></div></div>
-            <div class="sched-col"><div class="sched-day">Mar</div><div class="s-blk"><strong>Física</strong><small>08:00</small></div><div class="s-blk"><strong>Química</strong><small>10:00</small></div></div>
-            <div class="sched-col"><div class="sched-day">Mié</div><div class="s-blk"><strong>Cálculo</strong><small>07:00</small></div><div class="s-blk"><strong>Taller</strong><small>11:00</small></div></div>
-            <div class="sched-col"><div class="sched-day">Jue</div><div class="s-blk cancelled"><strong>Física</strong><small>Cancelada</small></div><div class="s-blk"><strong>Química</strong><small>10:00</small></div></div>
-            <div class="sched-col"><div class="sched-day">Vie</div><div class="s-blk"><strong>Inglés</strong><small>09:00</small></div><div class="s-blk"><strong>Lab</strong><small>11:00</small></div></div>
-          </div>
-        </article>
-
-        <!-- 4. Alarma urgente + Grupos -->
-        <article class="card tile span-6">
-          <div class="tile-head">
-            <span class="tile-ic" style="background:var(--danger-light);color:var(--danger)"><svg class="ic"><use href="#i-bell"/></svg></span>
-            <span class="chip chip-danger">Alarma urgente</span>
-          </div>
-          <div>
-            <h3>Alertas urgentes y centro de notificaciones</h3>
-            <p>Cuando vence un recordatorio urgente, Nest muestra un aviso enfocado con sonido suave para marcarlo completado al instante. Además recibe avisos en vivo de tus grupos de estudio.</p>
-          </div>
-          <div class="mini-card" style="border-color:var(--danger);background:var(--danger-light)" aria-hidden="true">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-              <strong style="font-size:0.86rem">Entrega de Proyecto Final</strong>
-              <span class="chip chip-danger">URGENTE</span>
-            </div>
-            <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px">Hoy • 23:59 — Subir PDF y presentación en plataforma</div>
-            <div style="display:flex;gap:8px;justify-content:flex-end">
-              <span class="btn btn-secondary" style="padding:5px 10px;font-size:0.74rem;pointer-events:none">Entendido</span>
-              <span class="btn btn-primary" style="padding:5px 10px;font-size:0.74rem;pointer-events:none">Marcar completado</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 5. Personalización interactiva (Temas + Color de acento) -->
-        <article id="personalizacion" class="card tile span-6">
-          <div class="tile-head">
-            <span class="tile-ic"><svg class="ic"><use href="#i-palette"/></svg></span>
-            <span class="pill pill-neutral">Pruébalo en vivo</span>
-          </div>
-          <div>
-            <h3>6 temas y color de énfasis de Windows</h3>
-            <p>Sigue automáticamente el tema y el color de énfasis de tu Windows 11, o personalízalo con nuestros 6 temas integrados. Haz clic para probarlos en esta misma página:</p>
-          </div>
-          <div class="theme-grid" id="themePicker">
-            <button type="button" class="theme-btn active" data-theme-val="dark"><span class="swatch-dot" style="background:#202020"></span>Oscuro</button>
-            <button type="button" class="theme-btn" data-theme-val="light"><span class="swatch-dot" style="background:#f3f3f3"></span>Claro</button>
-            <button type="button" class="theme-btn" data-theme-val="oled"><span class="swatch-dot" style="background:#000000"></span>OLED</button>
-            <button type="button" class="theme-btn" data-theme-val="midnight"><span class="swatch-dot" style="background:#0f1424"></span>Medianoche</button>
-            <button type="button" class="theme-btn" data-theme-val="forest"><span class="swatch-dot" style="background:#111b17"></span>Bosque</button>
-            <button type="button" class="theme-btn" data-theme-val="sepia"><span class="swatch-dot" style="background:#f4ecd8"></span>Sepia</button>
-          </div>
-          <div class="accent-row" id="accentPicker" aria-label="Selector de color de acento">
-            <span style="font-size:0.78rem;color:var(--text-subtle);margin-right:4px">Acento:</span>
-            <button type="button" class="accent-btn" data-accent="#4cc2ff" style="background:#4cc2ff" title="Azul Windows"></button>
-            <button type="button" class="accent-btn" data-accent="#7c5cff" style="background:#7c5cff" title="Índigo Nest"></button>
-            <button type="button" class="accent-btn" data-accent="#2e7d32" style="background:#2e7d32" title="Esmeralda"></button>
-            <button type="button" class="accent-btn" data-accent="#e91e63" style="background:#e91e63" title="Rosa"></button>
-            <button type="button" class="accent-btn" data-accent="#f59e0b" style="background:#f59e0b" title="Ámbar"></button>
-            <button type="button" class="accent-btn" data-accent="#009688" style="background:#009688" title="Turquesa"></button>
-          </div>
-        </article>
-
-        <!-- 6. Sincronización PC -> Teléfono -> Calendario + Offline Rust -->
-        <article class="card tile span-6">
-          <div class="tile-head">
-            <span class="tile-ic"><svg class="ic"><use href="#i-cloud"/></svg></span>
-            <span class="chip chip-success">Tiempo real + Offline</span>
-          </div>
-          <div>
-            <h3>De tu PC a tu teléfono y a tu calendario</h3>
-            <p>Crea un recordatorio en Windows, se sincroniza al instante con tu teléfono y si activas la sincronización con calendario en Android, aparece automáticamente en tu agenda.</p>
-          </div>
-          <div class="sync-flow" aria-hidden="true">
-            <div class="flow-node"><strong>PC (Windows)</strong><small>Creas recordatorio</small></div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-node"><strong>Teléfono</strong><small>Sincroniza en vivo</small></div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-node"><strong>Calendario</strong><small>Todo actualizado</small></div>
-          </div>
-          <div class="net-demo" id="netDemo">
-            <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="netLabel"><span class="knob"></span></button>
-            <div>
-              <div id="netLabel" style="font-size:0.74rem;font-weight:700;color:var(--text-subtle)">Simular conexión</div>
-              <p class="net-status" aria-live="polite"><strong>Modo offline activo.</strong> Tus cambios se guardan en disco local (Rust) y suben al reconectar.</p>
-            </div>
-          </div>
-        </article>
+        <a class="m3-btn m3-lg state" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">
+          <svg class="ic">
+            <use href="#i-play" />
+          </svg>
+          Descargar gratis en Google Play
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Galería Android (conservando tus capturas actuales) -->
-  <section id="capturas" class="section" style="padding-top:24px">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 class="h2">Tu compañero móvil en Android</h2>
-          <p class="sec-sub">Inicia sesión con tu cuenta de Google en Windows y Android para llevar tus clases, notas y grupos siempre contigo.</p>
-        </div>
-      </div>
-      <div class="gallery-wrap">
-        <div class="gallery" tabindex="0" aria-label="Capturas de pantalla de Nest Android">
-          <figure class="shot">
-            <div class="shot-frame"><img src="screenshots/captura-5.jpg" alt="Inicio de Nest" loading="lazy"></div>
-            <figcaption><strong>Inicio</strong><span>Tu día en un vistazo</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame"><img src="screenshots/captura-1.jpg" alt="Recordatorios de Nest" loading="lazy"></div>
-            <figcaption><strong>Recordatorios</strong><span>Que nada se te pase</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame"><img src="screenshots/captura-3.jpg" alt="Grupos de Nest" loading="lazy"></div>
-            <figcaption><strong>Grupos</strong><span>Organízate en equipo</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame"><img src="screenshots/captura-4.jpg" alt="Notas rápidas de Nest" loading="lazy"></div>
-            <figcaption><strong>Notas rápidas</strong><span>Ideas en tarjetas de colores</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame"><img src="screenshots/captura-2.jpg" alt="Horario semanal de Nest" loading="lazy"></div>
-            <figcaption><strong>Horario semanal</strong><span>Todas tus clases ordenadas</span></figcaption>
-          </figure>
-        </div>
-      </div>
+  <footer class="footer">
+    <div class="wrap foot">
+      <a class="brand" href="#"><img src="icon.png" alt="">Nest</a>
+      <p>Versión 1.5.2 «Albatros». Hecha con 💜 por <strong>Zerik Labs</strong>.</p>
+      <nav class="foot-links" aria-label="Enlaces legales">
+        <a href="https://github.com/zeriklabs/Nest">Código en GitHub</a>
+        <a href="https://github.com/zeriklabs/Nest/blob/Java/Pol%C3%ADtica%20de%20Privacidad.md">Política de
+          Privacidad</a>
+        <a href="https://github.com/zeriklabs/Nest/blob/Java/T%C3%A9rminos%20y%20condiciones.md">Términos y
+          condiciones</a>
+      </nav>
     </div>
-  </section>
+  </footer>
 
-  <!-- CTA de descarga -->
-  <section id="descargar" class="section" style="padding-top:28px">
-    <div class="wrap">
-      <div class="card cta-card">
-        <div style="max-width:540px">
-          <span class="pill" style="margin-bottom:12px">Descarga oficial • Zerik Labs</span>
-          <h2 class="h2">Empieza hoy con Nest</h2>
-          <p class="sec-sub" style="margin-top:8px">
-            Descarga el instalador WinUI 3 para Windows 11 (detecta actualizaciones y reparaciones automáticamente) o instálalo en Android desde Google Play.
-          </p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-primary btn-lg" href="https://github.com/zeriklabs/Nest/releases/latest">
-            <svg class="ic"><use href="#i-win"/></svg>
-            Nest Desktop 1.0.0 (.exe)
-          </a>
-          <a class="btn btn-secondary btn-lg" href="https://play.google.com/store/apps/details?id=com.pixelfox.agenda">
-            <svg class="ic"><use href="#i-play"/></svg>
-            Google Play (Android)
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
+  <script>
+    function save(key, val) { try { localStorage.setItem(key, val); } catch (e) { } }
 
-<footer class="footer">
-  <div class="wrap foot">
-    <a class="brand" href="#"><img src="icon.png" alt="">Nest</a>
-    <p>Nest Desktop 1.0.0 «Águila» • Nest Android 1.5.2 «Albatros» — Hecho por <strong>Zerik Labs</strong>.</p>
-    <nav class="foot-links" aria-label="Enlaces legales">
-      <a href="https://github.com/zeriklabs/Nest">GitHub</a>
-      <a href="https://github.com/zeriklabs/Nest/blob/Java/Pol%C3%ADtica%20de%20Privacidad.md">Política de Privacidad</a>
-      <a href="https://github.com/zeriklabs/Nest/blob/Java/T%C3%A9rminos%20y%20condiciones.md">Términos y condiciones</a>
-    </nav>
-  </div>
-</footer>
-
-<script>
-  // 1. Selector en vivo de los 6 temas reales de Nest Desktop
-  (function () {
-    var themes = ['dark', 'light', 'oled', 'midnight', 'forest', 'sepia'];
-    var root = document.documentElement;
-    var btns = document.querySelectorAll('[data-theme-val]');
-    var cycleBtn = document.getElementById('themeCycleBtn');
-
-    function setTheme(name) {
-      root.setAttribute('data-theme', name);
-      btns.forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-theme-val') === name);
-      });
-    }
-
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        setTheme(b.getAttribute('data-theme-val'));
-      });
-    });
-
-    cycleBtn.addEventListener('click', function () {
-      var cur = root.getAttribute('data-theme') || 'dark';
-      var next = themes[(themes.indexOf(cur) + 1) % themes.length];
-      setTheme(next);
-    });
-  })();
-
-  // 2. Selector en vivo de color de acento (simula color de énfasis de Windows)
-  (function () {
-    var root = document.documentElement;
-    document.querySelectorAll('[data-accent]').forEach(function (btn) {
+    // Modo claro / oscuro
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      function sync() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        btn.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+        meta.setAttribute('content', dark ? '#121212' : '#4355B9');
+      }
       btn.addEventListener('click', function () {
-        var hex = btn.getAttribute('data-accent');
-        var r = parseInt(hex.slice(1, 3), 16);
-        var g = parseInt(hex.slice(3, 5), 16);
-        var b = parseInt(hex.slice(5, 7), 16);
-        root.style.setProperty('--primary', hex);
-        root.style.setProperty('--primary-hover', hex);
-        root.style.setProperty('--primary-light', 'rgba(' + r + ',' + g + ',' + b + ',0.16)');
-        root.style.setProperty('--primary-container', 'rgba(' + r + ',' + g + ',' + b + ',0.28)');
-        var lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        root.style.setProperty('--on-primary', lum > 0.62 ? '#0a1018' : '#ffffff');
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        save('nest-theme', next);
+        sync();
       });
-    });
-  })();
+      sync();
+    })();
 
-  // 3. Demo interactivo del analizador de recordatorios en lenguaje natural (Alt + M)
-  (function () {
-    var input = document.getElementById('nlpInput');
-    var out = document.getElementById('nlpOut');
-    function parse(text) {
-      var lower = text.toLowerCase();
-      var cat = 'Recordatorio';
-      if (/\b(examen|parcial|quiz|prueba)\b/.test(lower)) cat = 'Examen';
-      else if (/\b(tarea|práctica|practica|entregar|ensayo)\b/.test(lower)) cat = 'Tarea';
-      else if (/\b(proyecto|exposición|exposicion)\b/.test(lower)) cat = 'Proyecto';
-      else if (/\b(evento|reunión|reunion|fiesta|junta)\b/.test(lower)) cat = 'Evento';
+    // Con movimiento reducido el albatros aparece directo al final de su vuelo
+    (function () {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var bird = document.querySelector('.bird');
+      var motion = bird && bird.querySelector('animateMotion');
+      var path = document.getElementById('flightPath');
+      if (!motion || !path) return;
+      motion.remove();
+      var len = path.getTotalLength();
+      var p = path.getPointAtLength(len), q = path.getPointAtLength(len - 1);
+      var angle = Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI;
+      bird.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ') rotate(' + angle + ')');
+    })();
 
-      var day = 'Hoy';
-      if (/\bmañana\b/.test(lower)) day = 'Mañana';
-      else if (/\bpasado mañana\b/.test(lower)) day = 'Pasado mañana';
-      else {
-        var mDay = lower.match(/\b(lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo)\b/);
-        if (mDay) day = mDay[1].charAt(0).toUpperCase() + mDay[1].slice(1);
+    // Recordatorios: filtros, completar y prioridad
+    (function () {
+      var demo = document.getElementById('remDemo');
+      var chips = demo.querySelectorAll('.fchip');
+      var items = demo.querySelectorAll('.rem');
+      var count = document.getElementById('remCount');
+      function updateCount() {
+        var n = 0;
+        items.forEach(function (li) { if (!li.classList.contains('is-done')) n++; });
+        count.textContent = n === 0 ? 'Todo listo por hoy' : n + (n === 1 ? ' pendiente' : ' pendientes');
+      }
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var f = chip.dataset.filter;
+          chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+          items.forEach(function (li) { li.hidden = !(f === 'all' || li.dataset.cat === f); });
+        });
+      });
+      items.forEach(function (li) {
+        var box = li.querySelector('.cbox');
+        var star = li.querySelector('.star');
+        box.addEventListener('click', function () {
+          var done = box.getAttribute('aria-checked') !== 'true';
+          box.setAttribute('aria-checked', String(done));
+          li.classList.toggle('is-done', done);
+          updateCount();
+        });
+        star.addEventListener('click', function () {
+          star.setAttribute('aria-pressed', String(star.getAttribute('aria-pressed') !== 'true'));
+        });
+      });
+      updateCount();
+    })();
+
+    // Alarma urgente
+    (function () {
+      var lock = document.getElementById('lock');
+      var msg = document.getElementById('lockMsg');
+      lock.querySelectorAll('[data-act]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          msg.textContent = b.dataset.act === 'done' ? 'Marcado como completado' : 'Aviso cerrado. Sigue en tus pendientes.';
+          lock.classList.add('is-closed');
+        });
+      });
+      document.getElementById('lockReset').addEventListener('click', function () { lock.classList.remove('is-closed'); });
+    })();
+
+    // Horario: descartar una sesión y exportar
+    (function () {
+      var status = document.getElementById('schedStatus');
+      document.querySelectorAll('#sched .s-blk').forEach(function (blk) {
+        blk.addEventListener('click', function () {
+          var off = !blk.classList.contains('is-off');
+          var name = blk.querySelector('strong').textContent + ' ' + blk.dataset.day;
+          blk.classList.toggle('is-off', off);
+          blk.setAttribute('aria-pressed', String(off));
+          blk.querySelector('small').textContent = off ? 'Descartada' : blk.dataset.time;
+          status.innerHTML = off
+            ? '<strong>' + name + '</strong> está descartada. Tu horario base sigue igual.'
+            : '<strong>' + name + '</strong> vuelve a tu semana.';
+        });
+      });
+      var snack = document.getElementById('snackbar');
+      var timer;
+      document.getElementById('exportBtn').addEventListener('click', function () {
+        snack.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () { snack.classList.remove('show'); }, 2600);
+      });
+    })();
+
+    // Calendario: selección de día + completar una sola ocurrencia
+    (function () {
+      var calCells = document.querySelectorAll('#calGrid .cal-cell');
+      calCells.forEach(function (cell) {
+        cell.addEventListener('click', function () {
+          calCells.forEach(function (c) { c.classList.remove('is-selected'); });
+          cell.classList.add('is-selected');
+        });
+      });
+
+      var recur = document.getElementById('recur');
+      var box = recur.querySelector('.cbox');
+      var sub = document.getElementById('recurSub');
+      var icon = '<svg class="ic"><use href="#i-repeat"/></svg>';
+      box.addEventListener('click', function () {
+        var done = box.getAttribute('aria-checked') !== 'true';
+        box.setAttribute('aria-checked', String(done));
+        recur.classList.toggle('is-done', done);
+        sub.innerHTML = icon + (done ? 'Hecho por esta semana. La serie sigue el próximo lunes.' : 'Se repite cada lunes');
+      });
+    })();
+
+    // Grupos: encuesta e importar tarea
+    (function () {
+      var opts = document.querySelectorAll('#poll .opt');
+      function votes(o) { return Number(o.dataset.votes) + (o.getAttribute('aria-pressed') === 'true' ? 1 : 0); }
+      function render() {
+        var total = 0;
+        opts.forEach(function (o) { total += votes(o); });
+        opts.forEach(function (o) {
+          var p = Math.round(votes(o) / total * 100);
+          o.style.setProperty('--p', p + '%');
+          o.querySelector('.opt-pct').textContent = p + '%';
+        });
+      }
+      opts.forEach(function (o) {
+        o.addEventListener('click', function () {
+          var was = o.getAttribute('aria-pressed') === 'true';
+          opts.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          o.setAttribute('aria-pressed', String(!was));
+          render();
+        });
+      });
+      render();
+      var imp = document.getElementById('importBtn');
+      imp.addEventListener('click', function () {
+        var done = imp.dataset.done !== 'true';
+        imp.dataset.done = String(done);
+        imp.innerHTML = done ? '<svg class="ic"><use href="#i-check"/></svg>Importada' : 'Importar';
+      });
+    })();
+
+    // Notas: formato de texto enriquecido y paleta de colores (dialog_add_note.xml)
+    (function () {
+      var sheet = document.getElementById('noteSheet');
+      var text = document.getElementById('noteText');
+      var items = [
+        'v = d / t (velocidad constante)',
+        'a = Δv / t (aceleración)',
+        'Llevar calculadora y formulario'
+      ];
+      document.querySelectorAll('#noteFmt .fmt-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var on = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(on));
+          var fmt = btn.dataset.fmt;
+          if (fmt === 'list') {
+            text.innerHTML = on
+              ? '<ul>' + items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'
+              : items.join('<br>');
+          } else {
+            text.classList.toggle('f-' + fmt, on);
+          }
+        });
+      });
+      var dots = document.querySelectorAll('#noteColors .n-dot');
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          dots.forEach(function (d) { d.setAttribute('aria-pressed', String(d === dot)); });
+          var bg = dot.dataset.bg;
+          if (bg === 'default') {
+            sheet.classList.add('is-default');
+            sheet.style.background = '';
+          } else {
+            sheet.classList.remove('is-default');
+            sheet.style.background = bg;
+          }
+        });
+      });
+    })();
+
+    // Nube, calendario y privacidad: animación automática al bajar + control manual
+    (function () {
+      var flow = document.getElementById('flow');
+      var netSw = document.querySelector('#net .switch');
+      var netStatus = document.getElementById('netStatus');
+      var calSw = document.querySelector('#calSync .switch');
+      var calStatus = document.getElementById('calSyncStatus');
+      var bioSw = document.querySelector('#bio .switch');
+      var bioStatus = document.getElementById('bioStatus');
+      var lockPill = document.getElementById('lockPill');
+      var lockPillText = document.getElementById('lockPillText');
+
+      function setNet(online) {
+        netSw.setAttribute('aria-checked', String(online));
+        flow.classList.toggle('is-offline', !online);
+        if (online) {
+          flow.classList.remove('is-syncing');
+          void flow.offsetWidth;
+          flow.classList.add('is-syncing');
+        }
+        netStatus.textContent = online
+          ? 'Conectado. Tus cambios ya se sincronizaron en la nube.'
+          : 'Sin conexión. Tus cambios se guardan y se suben al reconectar.';
       }
 
-      var mTime = lower.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/);
-      var time = '';
-      if (mTime && (mTime[2] || mTime[3] || /las\s+\d{1,2}/.test(lower))) {
-        var h = parseInt(mTime[1], 10);
-        var mm = mTime[2] || '00';
-        if (mTime[3] === 'pm' && h < 12) h += 12;
-        if (mTime[3] === 'am' && h === 12) h = 0;
-        time = String(h).padStart(2, '0') + ':' + mm;
+      function setCalSync(on) {
+        calSw.setAttribute('aria-checked', String(on));
+        flow.classList.toggle('is-cal-off', !on);
+        if (on) {
+          flow.classList.remove('is-syncing');
+          void flow.offsetWidth;
+          flow.classList.add('is-syncing');
+        }
+        calStatus.textContent = on
+          ? 'Sincronizado con Calendario personal'
+          : 'Desactivado';
       }
 
-      var urgent = /\b(urgente|importante|prioridad|!)\b/.test(lower);
-      var html = '<span class="chip">' + cat + '</span>' +
-                 '<span class="chip">' + day + (time ? ' • ' + time : '') + '</span>';
-      if (urgent) html += '<span class="chip chip-danger">Urgente</span>';
-      out.innerHTML = html;
-    }
-    input.addEventListener('input', function () { parse(input.value); });
-    parse(input.value);
-  })();
+      function setBio(on) {
+        bioSw.setAttribute('aria-checked', String(on));
+        bioStatus.textContent = on
+          ? 'Activado. Nest te pedirá tu huella o PIN al abrir.'
+          : 'Desactivado';
+        lockPill.classList.toggle('is-locked', on);
+        lockPillText.textContent = on ? 'App protegida con huella o PIN' : 'Sin bloqueo activo';
+      }
 
-  // 4. Demo interactivo del modo offline
-  (function () {
-    var demo = document.getElementById('netDemo');
-    var sw = demo.querySelector('.switch');
-    var status = demo.querySelector('.net-status');
-    sw.addEventListener('click', function () {
-      var online = sw.getAttribute('aria-checked') !== 'true';
-      sw.setAttribute('aria-checked', String(online));
-      status.innerHTML = online
-        ? '<strong>Conectado.</strong> Tus cambios ya se sincronizaron con tu teléfono.'
-        : '<strong>Modo offline activo.</strong> Tus cambios se guardan en disco local (Rust) y suben al reconectar.';
-    });
-  })();
-</script>
+      netSw.addEventListener('click', function () {
+        setNet(netSw.getAttribute('aria-checked') !== 'true');
+      });
+      calSw.addEventListener('click', function () {
+        setCalSync(calSw.getAttribute('aria-checked') !== 'true');
+      });
+      bioSw.addEventListener('click', function () {
+        setBio(bioSw.getAttribute('aria-checked') !== 'true');
+      });
+
+      // Animación al hacer scroll (IntersectionObserver)
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !('IntersectionObserver' in window)) {
+        setNet(true);
+        setCalSync(true);
+        setBio(true);
+        return;
+      }
+
+      var syncPlayed = false;
+      var bioPlayed = false;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          if (entry.target.id === 'syncCard' && !syncPlayed) {
+            syncPlayed = true;
+            setTimeout(function () { setNet(true); }, 320);
+            setTimeout(function () { setCalSync(true); }, 950);
+          }
+          if (entry.target.id === 'privacyCard' && !bioPlayed) {
+            bioPlayed = true;
+            setTimeout(function () { setBio(true); }, 420);
+          }
+        });
+      }, { threshold: 0.45 });
+
+      observer.observe(document.getElementById('syncCard'));
+      observer.observe(document.getElementById('privacyCard'));
+    })();
+
+    // Galería: anterior / siguiente
+    (function () {
+      var gallery = document.getElementById('gallery');
+      var buttons = document.querySelectorAll('.g-controls .icon-btn');
+      function step() { var s = gallery.querySelector('.shot'); return s ? s.getBoundingClientRect().width + 24 : 262; }
+      function update() {
+        var max = gallery.scrollWidth - gallery.clientWidth - 2;
+        buttons[0].disabled = gallery.scrollLeft <= 2;
+        buttons[1].disabled = gallery.scrollLeft >= max;
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { gallery.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' }); });
+      });
+      gallery.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
 </body>
+
 </html>
